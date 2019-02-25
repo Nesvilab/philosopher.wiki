@@ -61,6 +61,10 @@ Uses razor peptides for protein FDR scoring.
 
 Alternative algorithm that estimates FDR using both filtered PSM and Protein lists to boost identifications.
 
+`--cappedsequential`
+
+Alternative algorithm that estimates FDR using both filtered PSM and Protein lists using a threshold cap from first pass
+
 `--tag`
 
 The decoy prefix used on decoy sequences (default "rev_").

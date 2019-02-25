@@ -12,6 +12,11 @@ Comet release 2017.01 rev. 4
 
 ## Flags
 
+
+`--noindex`
+
+Skip raw file indexing.
+
 `--print`
 
 Print the default parameter file to the local directory.
