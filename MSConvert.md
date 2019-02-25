@@ -42,4 +42,4 @@ No, this only provides you with post-conversion file formats.
 
 _Why I can't see this command when running the Windows version ?_
 
-MSconvert is not available on the Philosopher Windows format due to system dependencies that cannot be attended.
+MSconvert is not available for the Philosopher Windows format due to system dependencies that cannot be attended.
