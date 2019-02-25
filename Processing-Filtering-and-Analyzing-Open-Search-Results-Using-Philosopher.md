@@ -1,5 +1,3 @@
-# Processing, Filtering and Analyzing Open Search results using Philosopher
-
 This example will show you how to process and analyze an open search result from MSFragger using Philosopher. This tutorial will contain as much details as possible for you to reproduce our results on your side. Keep in mind that it is expected to see small differences between some results once that these tools are under constant improvement.
 
 We will execute our analysis using the system terminal (that "black screen" where you can type commands). A [graphical interface](https://github.com/chhh/MSFragger-GUI) is also available, but not all Philosopher commands are integrated there yet.
