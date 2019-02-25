@@ -12,6 +12,10 @@ Quantify and compare the protein nature and spectral counting values between 2 o
 
 Folder path containing the raw files
 
+`--isolated`
+
+Use the isolated ion instead of the selected ion for quantification
+
 `--ptw`
 
 Specify the time windows for the peak (minute) (default 0.2).
