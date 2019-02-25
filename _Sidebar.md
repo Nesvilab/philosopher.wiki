@@ -11,7 +11,7 @@
     * [Database](Database)
     * [Comet](Comet)
     * [PeptideProphet](PeptideProphet)
-    * [iProphet](iProphet)
+    * [iProphet](IProphet)
     * [ProteinProphet](ProteinProphet)
     * [PTMProphet](PTMProphet)
     * [Filter](Filter)
