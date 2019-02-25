@@ -23,6 +23,7 @@
     * [Abacus](Abacus)
     * [Report](Report)
     * [Pipeline](Pipeline)
+    * [Slack](Slack)
   * Tutorials
     * [Philosopher Basics](Philosopher-Basics)
     * [Simple Data Analysis](Simple-Data-Analysis)
