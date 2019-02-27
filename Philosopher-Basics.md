@@ -27,7 +27,7 @@ In this example we have a directory called `workdir`, and inside we have our dir
 
 
 ### How to organize and process a large data set ?
-Some experiments are composed by dozens if not more data sets, but that doesn't mean you will need to process each one of them individually. Philosopher provides a command called [Pipeline](Pipeline.md) that allows you to automate the entire analysis. The only task you will need to do is the directory organization, you might consider using a scripting language to assist you.
+Some experiments are composed by dozens if not more data sets, but that doesn't mean you will need to process each one of them individually. Philosopher provides a command called [Pipeline](Pipeline) that allows you to automate the entire analysis. The only task you will need to do is the directory organization, you might consider using a scripting language to assist you.
 
 
 ## What is the analysis Workflow ?
