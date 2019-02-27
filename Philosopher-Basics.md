@@ -8,7 +8,7 @@ Philosopher is composed by atomic commands that run independently from each othe
 
 
 ## What is a workspace ?
-Philosopher works with the concept of a workspace. A workspace is a directory on your computer that holds the data that should be analyzed. It's OK to have other files in there that are not related to the process, they will not be altered. You can name your folder the way you want (avoid spaces and special characters), but it's advised that you use the same description you are already using for the data set. If you have multiple data setrs, you should arrange them side by side, like the example below:
+Philosopher works with the concept of a workspace. A workspace is a directory on your computer that holds the data that should be analyzed. It's OK to have other files in there that are not related to the process, they will not be altered. You can name your folder the way you want (avoid spaces and special characters), but it's advised that you use the same description you are already using for the data set. If you have multiple data sets, you should arrange them side by side, like the example below:
 
 ```
 .
@@ -27,7 +27,7 @@ In this example we have a directory called `workdir`, and inside we have our dir
 
 
 ### How to organize and process a large data set ?
-Some experiments are composed by dozens if not more data sets, but that doesn't mean you will need to process each one of them individually. Philosopher provides a command called [Pipeline](pipeline.md) that allows you to automate the entire analysis. The only task you will need to do is the directory organization, you might consider using a scripting language to assist you.
+Some experiments are composed by dozens if not more data sets, but that doesn't mean you will need to process each one of them individually. Philosopher provides a command called [Pipeline](Pipeline.md) that allows you to automate the entire analysis. The only task you will need to do is the directory organization, you might consider using a scripting language to assist you.
 
 
 ## What is the analysis Workflow ?
