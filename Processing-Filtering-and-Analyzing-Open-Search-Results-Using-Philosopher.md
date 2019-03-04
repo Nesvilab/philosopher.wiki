@@ -423,7 +423,7 @@ PeptideProphet output contains a lot of log information that we don't need to fo
 
 
 ## Inferring proteins from peptide matches
-For the protein inference and validation we will use the [ProteinProphet](proteinprophet.md) command as follows:
+For the protein inference and validation we will use the [ProteinProphet](ProteinProphet.md) command as follows:
 
 ```
 $ bin/philosopher proteinprophet --maxppmdiff 100000 interact.pep.xml
@@ -444,9 +444,9 @@ In a similar way to PeptideProphet, the output from ProteinProphet is another fi
 
 
 ## Calculating false discovery rates (FDR)
-Philosopher allows us to calculate multi-level false discovery rates through the [Filter](filter.md) command. Multi-level means that our data will be interpreted in different ways; PSMs, peptides, peptide ions and proteins, and for each layer, an FDR score will be calculated simultaneously.
+Philosopher allows us to calculate multi-level false discovery rates through the [Filter](Filter.md) command. Multi-level means that our data will be interpreted in different ways; PSMs, peptides, peptide ions and proteins, and for each layer, an FDR score will be calculated simultaneously.
 
-The `filter` command is very versatile, it allows you to explore your data using different approaches and algorithms, you can read more about all the options available in the [documentation](filter.md). Here we are going to focus on getting similar results to the ones published before.
+The `filter` command is very versatile, it allows you to explore your data using different approaches and algorithms, you can read more about all the options available in the [documentation](Filter.md). Here we are going to focus on getting similar results to the ones published before.
 
 ```
 $ bin/philosopher filter --pepxml interact.pep.xml --protxml interact.prot.xml --sequential --razor --mapmods --models
@@ -475,7 +475,7 @@ INFO[16:11:44] Processing modifications
 INFO[16:12:23] Processing Protein Inference
 INFO[16:12:45] Correcting PSM to Protein mappings
 INFO[16:21:08] Mapping Ion status to PSMs
-INFO[16:21:11] Updating razor PSM assingment to Proteins
+INFO[16:21:11] Updating razor PSM assignment to Proteins
 INFO[16:21:13] Calculating Spectral Counts
 INFO[16:35:52] Done
 ```
