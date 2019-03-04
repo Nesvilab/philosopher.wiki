@@ -400,7 +400,7 @@ After completion, we now have one `pepXML` file for each `mzML`:
 
 
 ## Validating the peptide identifications
-Having finished with the database search, now we need to run the [PeptidePrphet](peptideprophet.md) command to validate and assign confidence scores to the PSMs, this will allow us to `filter` the PSMs using a false discovery rate.
+Having finished with the database search, now we need to run the [PeptideProphet](peptideprophet.md) command to validate and assign confidence scores to the PSMs, this will allow us to `filter` the PSMs using a false discovery rate.
 
 ```
 $ bin/philosopher peptideprophet --accmass --clevel -2 --combine --database 2018-03-21-td-UP000005640.fas --decoy rev_ --decoyprobs --expectscore --nonparam --masswidth 1000.0 *.pepXML
