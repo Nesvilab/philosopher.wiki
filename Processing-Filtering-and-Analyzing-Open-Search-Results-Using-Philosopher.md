@@ -68,7 +68,7 @@ Note that I also created a folder called `bin` for the software we are going to 
 
 
 ## Creating a Workspace
-Now that we have all files in place, we need to transform our directory into a Philosopher [workspace](workspace.md), using the command terminal, type:
+Now that we have all files in place, we need to transform our directory into a Philosopher [workspace](Workspace), using the command terminal, type:
 
 ```
 $ bin/philosopher workspace --init
@@ -83,7 +83,7 @@ The `workspace` command creates a local directory called `.meta` (invisible in G
 
 
 ## Fetching a human protein database
-There are different ways of doing this, but we suggest you to use the Philosopher [database](database.md) command:
+There are different ways of doing this, but we suggest you to use the Philosopher [Database](Database) command:
 
 ```
 $ bin/philosopher database --id UP000005640 --reviewed --contam
@@ -400,7 +400,7 @@ After completion, we now have one `pepXML` file for each `mzML`:
 
 
 ## Validating the peptide identifications
-Having finished with the database search, now we need to run the [PeptideProphet](PeptideProphet.md) command to validate and assign confidence scores to the PSMs, this will allow us to `filter` the PSMs using a false discovery rate.
+Having finished with the database search, now we need to run the [PeptideProphet](PeptideProphet) command to validate and assign confidence scores to the PSMs, this will allow us to `filter` the PSMs using a false discovery rate.
 
 ```
 $ bin/philosopher peptideprophet --accmass --clevel -2 --combine --database 2018-03-21-td-UP000005640.fas --decoy rev_ --decoyprobs --expectscore --nonparam --masswidth 1000.0 *.pepXML
@@ -423,7 +423,7 @@ PeptideProphet output contains a lot of log information that we don't need to fo
 
 
 ## Inferring proteins from peptide matches
-For the protein inference and validation we will use the [ProteinProphet](ProteinProphet.md) command as follows:
+For the protein inference and validation we will use the [ProteinProphet](ProteinProphet) command as follows:
 
 ```
 $ bin/philosopher proteinprophet --maxppmdiff 100000 interact.pep.xml
@@ -444,9 +444,9 @@ In a similar way to PeptideProphet, the output from ProteinProphet is another fi
 
 
 ## Calculating false discovery rates (FDR)
-Philosopher allows us to calculate multi-level false discovery rates through the [Filter](Filter.md) command. Multi-level means that our data will be interpreted in different ways; PSMs, peptides, peptide ions and proteins, and for each layer, an FDR score will be calculated simultaneously.
+Philosopher allows us to calculate multi-level false discovery rates through the [Filter](Filter) command. Multi-level means that our data will be interpreted in different ways; PSMs, peptides, peptide ions and proteins, and for each layer, an FDR score will be calculated simultaneously.
 
-The `filter` command is very versatile, it allows you to explore your data using different approaches and algorithms, you can read more about all the options available in the [documentation](Filter.md). Here we are going to focus on getting similar results to the ones published before.
+The `filter` command is very versatile, it allows you to explore your data using different approaches and algorithms, you can read more about all the options available in the [documentation](https://github.com/Nesvilab/philosopher/wiki/Filter). Here we are going to focus on getting similar results to the ones published before.
 
 ```
 $ bin/philosopher filter --pepxml interact.pep.xml --protxml interact.prot.xml --sequential --razor --mapmods --models
@@ -490,7 +490,7 @@ According to our results we have:
 * 9439 proteins
 
 ## Reporting
-Lastly, in order to inspect our results we need to run the [Report](report.md) command.
+Lastly, in order to inspect our results we need to run the [Report](Report) command.
 
 ```
 $ bin/philosopher report
