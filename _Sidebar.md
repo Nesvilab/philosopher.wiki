@@ -26,5 +26,6 @@
     * [Slack](Slack)
   * Tutorials
     * [Philosopher Basics](Philosopher-Basics)
+    * [How to Prepare a Protein Database](How-to-Prepare-a-Protein-Database)
     * [Simple Data Analysis](Simple-Data-Analysis)
     * [Processing, Filtering and Analyzing Open Search Results Using Philosopher](Processing-Filtering-and-Analyzing-Open-Search-Results-Using-Philosopher)
