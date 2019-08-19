@@ -24,17 +24,6 @@ Add 116 common contaminants found in LC-MS/MS experiments. More information can 
 
 Skips the downloading of a fresh database and use an existing one instead. The custom file will also be used to create decoys and contaminants if desired.
 
-`--enzyme`
-
-The name of the enzyme for the digestion. The options are:
-
-* trypsin
-* lys_c
-* lys_n
-* chymotrypsin
-
-The default option is _trypsin_.
-
 `--id`
 
 The Proteome ID used to find and download an organism proteome. See below where to find the ID.
@@ -60,7 +49,7 @@ Download a complete human proteome snapshot without isoforms, using Trypsin for 
 
 Download the reviewed version of the human proteome, containing isoforms and contaminants.
 
-`philospher database --id UP000005640 --reviewed --contam`
+`philosopher database --id UP000005640 --reviewed --contam`
 
 Prepare a custom protein FASTA file for the analysis (skip the download).
 
@@ -72,7 +61,7 @@ Download the complete human proteome and add external sequences from another FAS
 
 This example will download all reference sequences from the Human proteome, contaminants will be added to the database with the rev_ prefix and the resulting file will be digested using Lys C.
 
-`philosopher database --contam --enzyme lys_c --reviewed --id UP000005640`
+`philosopher database --contam --reviewed --id UP000005640`
 
 
 ## FAQ
