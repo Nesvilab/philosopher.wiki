@@ -8,8 +8,6 @@
     * [Constraints](Constraints)
   * Commands
     * [Workspace](Workspace)
-    * [MSConvert](MSConvert)
-    * [IDConvert](IDConvert)    
     * [Database](Database)
     * [Comet](Comet)
     * [PeptideProphet](PeptideProphet)
