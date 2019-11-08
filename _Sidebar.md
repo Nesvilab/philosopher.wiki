@@ -15,7 +15,7 @@
     * [filter](Filter)
     * [freequant](Freequant)
     * [labelquant](Labelquant)
-    * [bioquant](Cluster)
+    * [bioquant](bioquant)
     * [Abacus](Abacus)
     * [report](Report)
     * [pipeline](Pipeline)
