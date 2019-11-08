@@ -56,7 +56,7 @@ The annotation file is a simple text (.txt) file named _annotation.txt_. Each li
 the first one is the TMT label and the second one the custom name you want to use. Do not add headers to the file.
 
 _example_
-
+```
 126 control1
 127N control2
 127C control3
@@ -67,3 +67,4 @@ _example_
 130N treatment_3
 130C treatment_3
 131N pool_1
+```
