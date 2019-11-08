@@ -6,7 +6,7 @@ Aggregate data from multiple experiments and adjusts label-free quantification t
 `philosopher abacus [flags] [folders]`
 
 
-## flags
+## Flags
 
 `--peptide`
 
