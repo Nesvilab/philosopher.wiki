@@ -1,6 +1,6 @@
 ### Welcome to the Philosopher wiki!
 
-#### Philosopher provides easy access to third-party tools and custom algorithms for proteomics analysis, from database searching to functional protein reports. Philosopher is also well-equipped for open search analysis, providing a modified version of the PeptideProphet and ProteinProphet for peptide validation and protein inference. To date, Philosopher is the only proteomics toolkit that allows you to process and analyze closed and open search results.
+#### Philosopher provides easy access to third-party tools and custom algorithms for proteomics analysis, from database searching to functional protein reports. Philosopher is also well-equipped for open search analysis, providing extended versions of PeptideProphet and ProteinProphet for peptide validation and protein inference. To date, Philosopher is the only proteomics toolkit that allows you to process and analyze closed and open search results.
 
 - Sequence database downloading and formatting
 
