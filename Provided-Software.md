@@ -11,7 +11,6 @@ Philosopher provides easy access to the following third-party software:
 * [PTMProphet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4506239/)
 
 
-## Available Implementations
 
 The following algorithms are available as complete or partial *native* implementations:
 
