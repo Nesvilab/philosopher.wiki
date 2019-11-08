@@ -6,7 +6,7 @@ Aggregate data from multiple experiments and adjusts label-free quantification t
 `philosopher abacus [flags] [folders]`
 
 
-## flags
+## Flags
 
 `--comb`
 
@@ -14,7 +14,7 @@ A pre formed combined protXML file. See below how to create one.
 
 `--labels`
 
-Indicates whether the data sets include TMT labels or not.
+Indicates whether the data sets include TMT labels.
 
 `--pepProb`
 
