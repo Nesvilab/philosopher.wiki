@@ -1,96 +1,97 @@
-This guide will show you how Philosopher can be used for a complete proteomics data analysis. We are going to review a complete example, starting with a converted raw file and finishing with quantified protein reports.
+This tutorial will show you how to use Philosopher for a complete proteomics data analysis, starting from a raw LC-MS file and ending with protein reports.
+**Philosopher can also be used on Windows, though the commands in this tutorial are formatted for GNU/Linux**
 
-The tutorial will not discuss the peculiarities of each database search parameter or the advantages of each FDR scoring algorithm, the goal here is to demonstrate how simple it is to run an analysis. After mastering how to execute Philosopher, you can work on the more appropriate settings.
+## What are the basic steps?
+The commands in this tutorial should be executed in a particular order. Consider this the "default" order in which to perform an analysis:
 
-## What are the Basic Steps ?
-Your data analysis needs to follow a certain logic of execution. Each step will do something different with your data and give you something back. You do not necessarily need to execute all the commands like that, some of the commands like the Prophets can be used with data processed somewhere else, for example. Take this as a "default" order to get your results.
-
-1. Create a Workspace
-2. Annotate or download a database
-3. Database search using Comet
+1. Create a workspace
+2. Download a database
+3. Search with MSFragger
 4. PeptideProphet
 5. ProteinProphet
 6. Filter
-7. Report
-
-
-Philosopher also provides some extra commands in case you need to analyze your data in a different way:
-
-1. Cluster (Protein report based on protein clusters, optional)
-2. Abacus  (Combined analysis of LC-MS/MS and cohorts, optional)
-
+7. Quantify (optional)
+8. Report
 
 ## Before we start
-As an example data set, I am going to use a _Pyrococcus furiosus_ sample described [here](http://pubs.acs.org/doi/abs/10.1021/pr300055q). To begin with the analysis we will need a converted RAW, so you can download the file available via [ProteomeXchange](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD001077) and use your favorite converter to get a mzXML file. __Remember to convert the files using 64-bit encoding and peak picking__.
+For this tutorial, we will use a publicly-available LC-MS data file from a human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the file _20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.raw_ from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD014124) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD014124)).
 
-If you need help with the commands, you can run them using the `--help` flag, this will bring a description of all the available flags for each command. For more details check the [Documentation](documentation.md).
+You can choose to use the .raw spectral format, or you can convert it to the mzML format (which is needed for quantification). A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html).
+
+For additional help on any of the Philosopher commands, you can use the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command. For more details, see the [documentation](documentation.md).
 
 
-### 1. Creating a Workspace
-A Workspace is a directory containing your data to be analyzed. To create one you need to execute the __workspace__ command followed by the `--init` parameter, this will transform your current directory into a Philosopher workspace, all processed data will be sorted in a special binary format for easy and fast access.
+### 1. Create a workspace
+(Note: use the full path to the Philosopher binary file in place of _philosopher_ in the following steps.)
+Place the _20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.raw_ in a new folder, which we will call the 'workspace'. We will create the workspace with the Philosopher __workspace__ command, which will enable the program to store processed data in a special binary format for quick access.
 
+Inside your workspace folder, open a new terminal window and run this command:
 `philosopher workspace --init`
 
-From now on, all the following steps should be executed inside the workspace.
+From now on, all steps should be executed inside this same directory.
 
 
-### 2. Creating a protein database
-For the first step we will download and format a database file using the _database_ command, but first we need to find the Proteome ID (PID) for our organism. Searching the [UniProt proteome list](http://www.uniprot.org/proteomes), we can see that _Pyrococcus furiosus_ proteome ID is **UP000001013**, so let's prepare the database file:
+### 2. Download a protein database
+For the first step we will download and format a database file using the _database_ command, but first we need to find the Proteome ID (PID) for our organism. Searching the [UniProt proteome list](http://www.uniprot.org/proteomes), we can see that the _Homo sapiens_ proteome ID is _UP000005640_, so let's prepare the database file with the following command:
 
-`philosopher database --id UP000001013 --contam --reviewed`
+`philosopher database --id UP000005640 --contam`
 
-We are only going to need reviewed sequences and we are adding decoys with the _rev_ tag. After executing the line above, you will see that a new file was created on you local folder, the file name contains the current date, the _td_ indicates that this file is a target-decoy database. The database is also converted into a proper data structure inside the workspace in order to be used later.
+Philosopher will retreive all reviewed protein sequences from this proteome, add common contaminants, and generate decoy sequences labeled with the tag _rev\__.
 
+You should see that a new file was created in the workspace, and that the file name contains the current date and a _td_ label indicating that this file contains both target and decoy sequences. The database name also includes a _rev_ label indicating that only reviewed protein sequences are included.
 
-### 3. Database Search using Comet
-For the database search, first we need to print a parameter file:
+### 3. Perform a database search with MSFragger
+(Note: use the full path to the MSFragger.jar file in place of _MSFragger.jar_ in the following steps.)
 
-`philosopher comet --print`
+Run `java -jar MSFragger.jar --config` to print three MSFragger parameter files (closed, nonspecific, and open). 
 
-After setting your parameter file (you can use the publication cited above as a reference), we can launch the search:
+In the _closed_fragger.params_ file (you can remove the other two `.params` files if desired), update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. _2019-11-04-td-rev-UP000005640.fas_). You can also change the _calibrate_mass_ parameter near the top of the file from `2` to `0` to speed up the search even more.
 
-`philosopher comet --param comet.params Velos005137.mzML`
+Launch the search by running: `java -Xmx32g -jar MSFragger.jar closed_fragger.params 20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.raw`. (Adjust the `-Xmx` flag to the appropriate amount of RAM for your computer.) 
 
-The search should be done in a few minutes since this is a small data file. As a result you now have a new file called _Velos005137.pep.xml_
+The search should be done in a few minutes or less. The search hits are now stored in a file called _20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.pepXML_.
 
 
 ### 4. PeptideProphet
-The next step is to run PeptideProphet to validate the peptide assignments:
+The next step is to validate the peptide hits with PeptideProphet:
 
-`philosopher peptideprophet --database 2016-11-28-td-186497.fas --accmass --decoy rev_ --decoyprobs --nonparam Velos005137.pep.xml`
+`philosopher peptideprophet --database 2019-11-04-td-rev-UP000005640.fas --ppm --accmass --expectscore --decoyprobs --nonparam 20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.pepXML`
 
-You will see on the terminal screen the same output you normally see when running PeptideProphet from TPP. If everything runs OK, you will have a new file called _interact-Velos005137.pep.xml_ as a result.
+This will generate a new file called _interact-20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.pep.xml_.
 
 
 ### 5. ProteinProphet
-Now we can run the protein inference step and generate a protXML file:
+Next, perform protein inference and generate a protXML file:
 
-`philosopher proteinprophet interact-Velos005137.pep.xml`
+`philosopher proteinprophet interact-20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.pep.xml`
 
 
-### 6. Filtering and estimating FDR levels
+### 6. Filter and estimate FDR
 Now we have all necessary files to filter our data using the FDR approach:
 
-`philosopher filter --pepxml interact-Velos005137.pep.xml`
+`philosopher filter --razor --pepxml interact-20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.pep.xml --protxml interact.prot.xml`
 
-Running the above command with only a pepXML will give you the current levels for the pepXML file only, if you include a protXML file, Philosopher will use protein inference information to make the FDR score more precise:
-
-`philosopher filter --pepxml interact-Velos005137.pep.xml --protxml interact-Velos005137.prot.xml`
-
-The _filter_ algorithm can be applied in different ways, using different strategies or even applying razor peptides. here it's up to you to choose the best method to analyze your data. The program will output in the screen a log with the scoring results, all the processed data will be stored inside your workspace for further analysis.
+The **filter** algorithm can be applied in many different ways, use the `--help` flag and choose the best method to analyze your data. Scoring results will be shown in the console, and all processed data will be stored in your workspace for further analysis.
 
 
-### 7. Reporting
-Now we can inspect the experiment results by printing the PSM, peptide and protein reports:
+### 7. Optional: perform quantification (requires mzML format)
+Filtered search results can be quantified using MS1 peak intensities at this point. 
 
+`philosopher freequant --dir .`
+
+(Isobaric label-based quantification can also be performed at this point, see the [labelquant](https://github.com/Nesvilab/philosopher/wiki/Labelquant) command for more information.)
+
+
+### 8. Report the results
+Now we can inspect the results by printing the PSM, peptide, and protein reports:
 `philosopher report`
 
 
 ### Backup
-Finally, for the last step, backup your data just in case you wish to print the reports again later.
+As an optional last step, backup your data in case you wish to print the reports again later.
 
 `philosopher workspace --backup`
 
 
 ### Concluding remarks
-Here I just demonstrated how easy it is to run a complete proteomics analysis using Philosopher. By providing access to advanced analysis software, combined with custom processing algorithms, it is possible to go from converted raw files to protein reports in a few minutes.
+We've demonstrated how to run a complete proteomics analysis with TMT quantification using Philosopher. By providing easy access to advanced analysis software and custom processing algorithms, protein reports can be obtained from LC-MS files in just a few minutes.

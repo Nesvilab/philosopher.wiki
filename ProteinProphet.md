@@ -1,9 +1,9 @@
-Statistical validation of protein identification based on peptide assignment to MS/MS spectra
+Statistical validation of protein identifications
 
 
 ## Version
 
-ProteinProphet v5.01
+ProteinProphet v5.2.1
 
 
 ## Usage
@@ -13,101 +13,25 @@ ProteinProphet v5.01
 
 ## Flags
 
-`--accuracy`
-
-Equivalent to MINPROB0.
-
-`--allpeps`
-
-Consider all possible peptides in the database in the confidence model.
-
-`--asap`
-
-Compute ASAP ratios for protein entries (ASAP must have been run previously on interact dataset).
-
-`--asapprophet`
-
-Compute ASAP ratios for protein entries (ASAP must have been run previously on all input interact datasets with mz/XML raw data format).
-
-`--confem`
-
-Use the EM to compute probability given the confidence.
-
-`--delude`
-
-Do NOT use peptide degeneracy information when assessing proteins.
-
-`--maxppmdiff`
-
-Maximum peptide mass difference in PPM (default 20)
-
-`--fpkm`
-
-Model protein FPKM values.
-
-`--glyc`
-
-Highlight peptide N-glycosylation motif.
-
-`--icat`
-
-Highlight peptide cysteines.
-
-`--instances`
-
-Use Expected Number of Ion Instances to adjust the peptide probabilities prior to NSP adjustment.
-
 `--iprophet`
 
 Input is from iProphet.
 
-`--logprobs`
+`--maxppmdiff`
 
-Use the log of the probabilities in the Confidence calculations.
-
-`--minindep`
-
-Minimum percentage of independent peptides required for a protein (default=0).
+Maximum peptide mass difference in ppm (default 20).
 
 `--minprob`
 
-PeptideProphet probability threshold (default=0.05).
+PeptideProphet probability threshold (default 0.05).
 
-`--mufactor`
+`--nonsp`
 
-Fudge factor to scale MU calculation (default 1).
-
-`--nogroupwts`
-
-Check peptide's Protein weight against the threshold (default: check peptide's Protein Group weight against threshold).
-
-`--nooccam`
-
-Non-conservative maximum protein list.
-
-`--noprotlen`
-
-Do not report protein length.
-
-`--normprotlen`
-
-Normalize NSP using Protein Length.
+Do not use NSP model.
 
 `--output`
 
 Output name (default "interact.prot.xml").
-
-`--protmw`
-
-Get protein mol weights.
-
-`--refresh`
-
-Import manual changes to AAP ratios (after initially using ASAP option).
-
-`--softoccam`
-
-Peptide weights are apportioned equally among proteins within each Protein Group (less conservative protein count estimate).
 
 `--unmapped`
 

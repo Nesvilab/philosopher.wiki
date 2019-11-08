@@ -4,11 +4,11 @@ The tutorial will not discuss the peculiarities of each database search paramete
 
 
 ## Philosopher Basics
-Philosopher is composed by atomic commands that run independently from each other. These commands can be executed separately and in different moments, you can run one command now and the remaining in a different day, for example. When running Philosopher you should not expect to see an output for each command, your data is stored locally in a custom binary format, so each step will update the information aggregated to it. Once that you reach the end of your analysis, the `report` command can be executed to create the report files.
+Philosopher is composed of atomic commands that run independently from one another. These commands can be executed separately and in different moments, you can run one command now and the remaining the next day, for example. When running Philosopher you should not expect to see an output for each command. Your data is stored locally in a custom binary format, so each step will update the information aggregated to it. Once you reach the end of your analysis, the `report` command can be executed to create the report files.
 
 
 ## What is a workspace ?
-Philosopher works with the concept of a workspace. A workspace is a directory on your computer that holds the data that should be analyzed. It's OK to have other files in there that are not related to the process, they will not be altered. You can name your folder the way you want (avoid spaces and special characters), but it's advised that you use the same description you are already using for the data set. If you have multiple data sets, you should arrange them side by side, like the example below:
+Philosopher works with the concept of a workspace. A workspace is a directory on your computer that holds the data to be analyzed. It's OK to have other files in there that are not related to the process, they will not be altered. You can name your folder the way you want (avoid spaces and special characters), but it's advised that you use the same description you are already using for the data set. If you have multiple data sets, you should arrange them side by side, like the example below:
 
 ```
 .
@@ -26,16 +26,16 @@ Philosopher works with the concept of a workspace. A workspace is a directory on
 In this example we have a directory called `workdir`, and inside we have our directories containing our mass spec. data, each in it's individual folder. Each one for these folder will be converted into a Philosopher `workspace`, and the whole analysis will happen inside them.
 
 
-### How to organize and process a large data set ?
+### How to organize and process a large data set
 Some experiments are composed by dozens if not more data sets, but that doesn't mean you will need to process each one of them individually. Philosopher provides a command called [Pipeline](Pipeline) that allows you to automate the entire analysis. The only task you will need to do is the directory organization, you might consider using a scripting language to assist you.
 
 
-## What is the analysis Workflow ?
-Your data analysis needs to follow a certain logic of execution. Each step will do something different with your data and give you something back. You do not necessarily need to execute all the commands like that, some of the commands like the Prophets can be used with data processed somewhere else, for example. Take this as a "default" order to get your results.
+## What is the analysis workflow ?
+Your data analysis needs to follow a certain logic of execution. Each step will do something different with your data and give you something back. You do not necessarily need to execute all the commands shown below, some commands (like the Prophets) can be used with data processed somewhere else. Take this as a "default" order to get your results.
 
 1. Create a Workspace
-2. Download or Annotate a database
-3. Database search using Comet
+2. Download or annotate a database
+3. Database search using Comet or MSFragger
 4. PeptideProphet
 5. InterProphet or PTMProphet (optional) <-- these will update your PeptideProphet results
 6. ProteinProphet
@@ -52,7 +52,7 @@ Philosopher also provides some extra commands in case you need to analyze your d
 
 
 ## Commands dependency
-Some commands they expect to find processed data, some expect "raw" information, this is how the commands depend on each other:
+Some commands expect to find processed data, some expect "raw" information, this is how the commands depend on each other:
 
 * Depend on database search results
   * PeptideProphet

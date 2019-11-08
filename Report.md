@@ -1,4 +1,4 @@
-Organize PSM, peptide and protein reports for easy interpretation
+Organize PSM, peptide, and protein reports for easy interpretation
 
 ## Usage
 
