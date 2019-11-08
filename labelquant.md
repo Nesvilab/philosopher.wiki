@@ -1,4 +1,4 @@
-Protein quantification based on isotope labeling
+Protein quantification based on isobaric labeling
 
 
 ## Usage
