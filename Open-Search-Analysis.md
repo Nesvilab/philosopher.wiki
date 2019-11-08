@@ -25,7 +25,7 @@ If you need help with the commands, you can run them using the `--help` flag (e.
 (Note: use the full path to the Philosopher binary file in place of _philosopher_ in the following steps.)
 Place the _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.raw_ in a new folder, which we will call the 'workspace'. We will create the workspace with the Philosopher __workspace__ command, which will enable the program to store processed data in a special binary format for quick access.
 
-Inside your workspace folder, open a new terminal window and run this command:
+Inside your workspace folder, open a new terminal window and run this command:  
 `philosopher workspace --init`
 
 From now on, all steps should be executed inside this same directory.
