@@ -1,4 +1,4 @@
-Sequence-based protein reports using a clustering approach to assemble a high-level report.
+Label-free quantification for protein functional groups based on a clustering approach
 
 
 ## Usage
