@@ -45,11 +45,9 @@ You should see that a new file was created in the workspace, and that the file n
 
 Run `java -jar MSFragger.jar --config` to print three MSFragger parameter files (closed, nonspecific, and open). 
 
-In the _closed_fragger.params_ file, update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. _2019-11-04-td-rev-UP000005640.fas_). Below _variable_mod_02_, add a third variable modification for the TMT isobaric label on the peptide N-terminus: _variable_mod_03 = 229.162932 n^_.
+In the _closed_fragger.params_ file, update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. _2019-11-04-td-rev-UP000005640.fas_). Below _variable_mod_02_, add a third variable modification for the TMT isobaric label on the peptide N-terminus: _variable_mod_03 = 229.162932 n^_, and a fourth to account for phosphorylation: _variable_mod_04 = 79.966331 STY_.
 
-variable_mod_04 = 79.966331 STY
-
- Towards the bottom of the parameter file, change the _add_K_lysine_ value from `0.000000` to `229.162932`.
+Towards the bottom of the parameter file, change the _add_K_lysine_ value from `0.000000` to `229.162932`.
 You can also change the _calibrate_mass_ parameter near the top of the file from `2` to `0` to speed up the search even more.
 
 Launch the search by running: `java -Xmx32g -jar MSFragger.jar closed_fragger.params 06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML`. (Adjust the `-Xmx` flag to the appropriate amount of RAM for your computer.) 
