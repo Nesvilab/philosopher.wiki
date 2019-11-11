@@ -18,7 +18,7 @@ As an example data set, we will use a publicly-available LC-MS data file from a 
 
 You can choose to use the .raw spectral format, or you can convert it to the mzML format (needed for quantification). A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html).
 
-If you need help with the commands, you can run them using the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command. For more details, see the [documentation](documentation.md).
+If you need help with the commands, you can run them using the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command.
 
 
 ### 1. Create a workspace
