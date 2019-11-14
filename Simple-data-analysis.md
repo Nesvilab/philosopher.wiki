@@ -38,7 +38,7 @@ For the first step we will download and format a database file using the _databa
 
 Philosopher will retreive all reviewed protein sequences from this proteome, add common contaminants, and generate decoy sequences labeled with the tag _rev\__.
 
-You should see that a new file was created in the workspace, and that the file name contains the current date and a _td_ label indicating that this file contains both target and decoy sequences. The database name also includes a _rev__ label indicating that only reviewed protein sequences are included.
+You should see that a new file was created in the workspace.
 (Note: all databases must be reformatted through Philosopher, see [building a custom database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-without-decoys-and-contaminants---custom) or [annotating an existing database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-with-decoys-and-contaminants---annotate).)
 ### 3. Perform a database search with MSFragger
 (Note: use the full path to the MSFragger.jar file in place of _MSFragger.jar_ in the following steps.)
