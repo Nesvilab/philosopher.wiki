@@ -40,6 +40,10 @@ Decoy prefix to be added, default is _rev__.
 
 Download only reviewed sequences from Swiss-Prot.
 
+`--nodecoys`
+
+Do not add decoy (reversed) protein sequences.
+
 
 ## Examples
 
