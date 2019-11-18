@@ -13,7 +13,7 @@ A custom algorithm for MS/MS data filtering and multi-level false discovery rate
 
 Peptide ion FDR level (default 0.01).
 
-`--mapmodels`
+`--mapmods`
 
 Map modifications acquired by an open search.
 
@@ -63,7 +63,7 @@ Alternative algorithm that estimates FDR using both filtered PSM and Protein lis
 
 `--cappedsequential`
 
-Alternative algorithm that estimates FDR using both filtered PSM and Protein lists using a threshold cap from first pass
+Alternative algorithm that estimates FDR using both filtered PSM and Protein lists using a threshold cap from first pass.
 
 `--tag`
 
