@@ -55,7 +55,7 @@ Download the reviewed version of the human proteome, containing isoforms and con
 
 `philosopher database --id UP000005640 --reviewed --contam`
 
-Prepare a custom protein FASTA file for the analysis (skip the download).
+Prepare a custom protein FASTA file from an existing database, adding decoys and common contaminants.
 
 `philosopher database --custom protein.fas --contam`
 
