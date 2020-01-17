@@ -45,7 +45,9 @@ You should see that a new file was created in the workspace. (Note: all database
 
 Run `java -jar MSFragger.jar --config` to print three MSFragger parameter files (closed, nonspecific, and open). 
 
-In the _closed_fragger.params_ file, update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. _2019-11-04-td-rev-UP000005640.fas_). Below _variable_mod_02_, add a third variable modification for the TMT isobaric label on the peptide N-terminus: _variable_mod_03 = 229.162932 n^_, and a fourth to account for phosphorylation: _variable_mod_04 = 79.966331 STY_.
+In the _closed_fragger.params_ file, update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. _2019-11-04-td-rev-UP000005640.fas_). 
+**The TMT label must be specified as a variable modification.**
+**Below _variable_mod_02_, add a third variable modification for the TMT isobaric label on the peptide N-terminus: _variable_mod_03 = 229.162932 n^_, and a fourth to account for phosphorylation: _variable_mod_04 = 79.966331 STY_.**
 
 Towards the bottom of the parameter file, change the _add_K_lysine_ value from `0.000000` to `229.162932`.
 You can also change the _calibrate_mass_ parameter near the top of the file from `2` to `0` to speed up the search even more.
