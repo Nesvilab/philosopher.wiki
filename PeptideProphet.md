@@ -59,7 +59,7 @@ Model mass width in Da (default 5.0).
 
 `--minprob`
 
-Minimum probability after first pass of a peptide used for positive RT model.
+Minimum probability after first pass of a peptide used for positive RT model (default 0.05).
 
 `--nomass`
 
