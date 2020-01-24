@@ -15,7 +15,7 @@ Peptide ion FDR level (default 0.01).
 
 `--mapmods`
 
-Map modifications acquired by an open search.
+Map modifications.
 
 `--models`
 
