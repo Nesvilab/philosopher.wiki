@@ -1,6 +1,3 @@
-
-# Large-scale analysis with Philosopher pipeline
-
 For this example we will see how to process and analyze the Clear Cell Renal Carcinoma cohort data from [CPTAC 3](https://www.cell.com/action/showPdf?pii=S0092-8674%2819%2931123-7) using MSFragger, Philosopher and TMT-Integrator. You will learn how to process a large dataset composed of multiple fractionated TMT-labeled samples. This tutorial will contain the details needed for you to reproduce the published results. (There may be some small differences in the results, as our tools continue to be improved.)
 
 We will need:
