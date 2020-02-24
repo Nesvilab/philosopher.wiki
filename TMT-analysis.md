@@ -14,16 +14,16 @@ The commands in this tutorial should be executed in a particular order. Consider
 8. Report
 
 ## Before we start
-For this tutorial, we will use a publicly-available LC-MS data file from a TMT 10-plex phosphorylation-enriched human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the file _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.raw_ from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD008952) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD008952)).
+For this tutorial, we will use a publicly-available LC-MS data file from a TMT 10-plex phosphorylation-enriched human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the file _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML_ from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD008952) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD008952)).
 
-Philosopher requires the mzML spectral format for quantification. A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html). Once you've converted the .raw file to .mzML, you are ready to get started.
+Philosopher requires this mzML spectral format for quantification. A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html).
 
 For additional help on any of the Philosopher commands, you can use the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command.
 
 
 ### 1. Create a workspace
 (Note: use the full path to the Philosopher binary file in place of _philosopher_ in the following steps.)
-Place the _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.raw_ in a new folder, which we will call the 'workspace'. We will create the workspace with the Philosopher __workspace__ command, which will enable the program to store processed data in a special binary format for quick access.
+Place the _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML_ in a new folder, which we will call the 'workspace'. We will create the workspace with the Philosopher __workspace__ command, which will enable the program to store processed data in a special binary format for quick access.
 
 Inside your workspace folder, open a new terminal window and run this command:
 `philosopher workspace --init`
@@ -45,14 +45,20 @@ You should see that a new file was created in the workspace. (Note: all database
 
 Run `java -jar MSFragger.jar --config` to print three MSFragger parameter files (closed, nonspecific, and open). 
 
-In the _closed_fragger.params_ file, update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. _2019-11-04-td-rev-UP000005640.fas_). 
-**The TMT label must be specified as a variable modification.**
-**Below _variable_mod_02_, add a third variable modification for the TMT isobaric label on the peptide N-terminus: _variable_mod_03 = 229.162932 n^_, and a fourth to account for phosphorylation: _variable_mod_04 = 79.966331 STY_.**
+In the _closed_fragger.params_ file, update the _database_name_ parameter to the name of the database file we downloaded in the previous step (e.g. `2019-11-04-td-rev-UP000005640.fas`).
 
-Towards the bottom of the parameter file, change the _add_K_lysine_ value from `0.000000` to `229.162932`.
+Update the variable modifications (**the TMT label must be specified as a variable modification**):
+
+- Set `variable_mod_03 = 79.966331 STY 3` to account for phosphorylation
+- Set `variable_mod_03 = 229.162932 n^ 1` to account for the TMT isobaric label on the peptide N-terminus
+
+Towards the bottom of the parameter file, change the `add_K_lysine_ value` from `0.000000` to `229.162932`.
+
 You can also change the _calibrate_mass_ parameter near the top of the file from `2` to `0` to speed up the search even more.
 
-Launch the search by running: `java -Xmx32g -jar MSFragger.jar closed_fragger.params 06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML`. (Adjust the `-Xmx` flag to the appropriate amount of RAM for your computer.) 
+Launch the search by running the following command, adjust the `-Xmx` flag to set the appropriate amount of RAM for your computer:
+
+`java -Xmx32g -jar MSFragger.jar closed_fragger.params 06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML`
 
 The search should be done in a few minutes or less. The search hits are now stored in a file called _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pepXML_.
 
@@ -93,12 +99,15 @@ Filtered search results can now be quantified. Before quantifying each TMT chann
 130C control_5  
 131N treated_5  
 
-Save this new file as `annotation.txt`, then run the quantification. (For other types of TMT labeling (6, 11, or 16-plex), use the appropriate `--plex` value.)
+Save this new file as `annotation.txt`, then run the quantification.
 
 `philosopher labelquant --plex 10 --dir .` , where the `.` indicates the current workspace.
 
+For other types of TMT labeling (6, 11, or 16-plex), you would use the appropriate `--plex` value.
+
 ### 8. Report the results
 Now we can inspect the results by printing the PSM, peptide, and protein reports:
+
 `philosopher report`
 
 
@@ -109,4 +118,4 @@ As an optional last step, backup your data in case you wish to print the reports
 
 
 ### Concluding remarks
-We've demonstrated how to run a complete proteomics analysis with TMT quantification using Philosopher. By providing easy access to advanced analysis software and custom processing algorithms, protein reports can be obtained from LC-MS files in just a few minutes.
+We've demonstrated how to run a complete proteomics analysis with TMT quantification using Philosopher. By providing easy access to advanced analysis software and custom processing algorithms, quantitative protein reports can be obtained from LC-MS files in just a few minutes.
