@@ -34,9 +34,9 @@ From now on, all steps should be executed inside this same directory.
 ### 2. Download a protein database
 For the first step we will download and format a database file using the _database_ command, but first we need to find the Proteome ID (PID) for our organism. Searching the [UniProt proteome list](http://www.uniprot.org/proteomes), we can see that the _Homo sapiens_ proteome ID is _UP000005640_, so let's prepare the database file with the following command:
 
-`philosopher database --id UP000005640 --contam`
+`philosopher database --id UP000005640 --reviewed --contam`
 
-Philosopher will retreive all reviewed protein sequences from this proteome, add common contaminants, and generate decoy sequences labeled with the tag _rev\__.
+Philosopher will retrieve all reviewed protein sequences from this proteome, add common contaminants, and generate decoy sequences labeled with the tag _rev\__.
 
 You should see that a new file was created in the workspace. (Note: all databases must be reformatted through Philosopher, see [building a custom database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-without-decoys-and-contaminants---custom) or [annotating an existing database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-with-decoys-and-contaminants---annotate).)
 
