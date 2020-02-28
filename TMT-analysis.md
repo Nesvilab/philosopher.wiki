@@ -38,7 +38,7 @@ For the first step we will download and format a database file using the _databa
 
 Philosopher will retrieve all reviewed protein sequences from this proteome, add common contaminants, and generate decoy sequences labeled with the tag _rev\__.
 
-You should see that a new file was created in the workspace. (Note: all databases must be reformatted through Philosopher, see [building a custom database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-without-decoys-and-contaminants---custom) or [annotating an existing database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-with-decoys-and-contaminants---annotate).)
+You should see that a new file was created in the workspace. (**Note: all databases must be reformatted through Philosopher**, see [building a custom database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-without-decoys-and-contaminants---custom) or [annotating an existing database](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database#if-you-have-your-own-database-with-decoys-and-contaminants---annotate).)
 
 ### 3. Perform a database search with MSFragger
 (Note: use the full path to the MSFragger.jar file in place of _MSFragger.jar_ in the following steps.)
@@ -66,7 +66,7 @@ The search should be done in a few minutes or less. The search hits are now stor
 ### 4. PeptideProphet
 The next step is to validate the peptide hits with PeptideProphet:
 
-`philosopher peptideprophet --database 2019-11-04-td-rev-UP000005640.fas --ppm --accmass --expectscore --decoyprobs --nonparam 06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pepXML`
+`philosopher peptideprophet --database 2019-11-04-td-rev-UP000005640.fas --ppm --accmass --expectscore --decoyprobs --decoy rev_ --nonparam 06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pepXML`
 
 This will generate a new file called _interact-06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml_.
 
