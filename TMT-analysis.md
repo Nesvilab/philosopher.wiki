@@ -50,7 +50,7 @@ In the _closed_fragger.params_ file, update the _database_name_ parameter to the
 Update the variable modifications (**the TMT label must be specified as a variable modification**):
 
 - Set `variable_mod_03 = 79.966331 STY 3` to account for phosphorylation
-- Set `variable_mod_03 = 229.162932 n^ 1` to account for the TMT isobaric label on the peptide N-terminus
+- Set `variable_mod_04 = 229.162932 n^ 1` to account for the TMT isobaric label on the peptide N-terminus
 
 Towards the bottom of the parameter file, change the `add_K_lysine_ value` from `0.000000` to `229.162932`.
 
