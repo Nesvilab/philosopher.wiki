@@ -103,7 +103,7 @@ Save this new file as `annotation.txt`, then run the quantification.
 
 `philosopher labelquant --plex 10 --dir .` , where the `.` indicates the current workspace.
 
-For other types of TMT labeling (6, 11, or 16-plex), you would use the appropriate `--plex` value.
+For other types of TMT labeling (6, 11, or 16-plex), you would use the appropriate `--plex` value. For iTRAQ experiments, add the `--brand itraq` flag.
 
 ### 8. Report the results
 Now we can inspect the results by printing the PSM, peptide, and protein reports:
