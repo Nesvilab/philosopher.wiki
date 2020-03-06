@@ -1,5 +1,4 @@
-  * User documentation
-    * [Introduction](Home)
+  * [Home](Home)
   * About
     * [System requirements](Compatible-Operating-Systems)
     * [Compatible operating systems](Compatible-Operating-Systems)
@@ -19,10 +18,11 @@
     * [Abacus](Abacus)
     * [report](Report)
     * [pipeline](Pipeline)
-    * [Slack](Slack)
+    * [slack](Slack)
   * Tutorials
     * [Philosopher basics](Philosopher-Basics)
     * [Preparing protein sequence databases](How-to-Prepare-a-Protein-Database)
     * [Simple data analysis](Simple-Data-Analysis)
     * [Step-by-step TMT analysis](Step-by-step-TMT-Analysis)
+    * [Pipeline for TMT analysis](Pipeline-mode-for-TMT-analysis)
     * [Open search analysis](Open-Search-Analysis)
