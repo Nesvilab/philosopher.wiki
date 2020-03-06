@@ -24,5 +24,5 @@
     * [Philosopher basics](Philosopher-Basics)
     * [Preparing protein sequence databases](How-to-Prepare-a-Protein-Database)
     * [Simple data analysis](Simple-Data-Analysis)
-    * [TMT analysis](TMT-Analysis)
+    * [Step-by-step TMT analysis](Step-by-step-TMT-Analysis)
     * [Open search analysis](Open-Search-Analysis)
