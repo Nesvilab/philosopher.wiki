@@ -26,3 +26,4 @@
     * [Step-by-step TMT analysis](Step-by-step-TMT-Analysis)
     * [Pipeline for TMT analysis](Pipeline-mode-for-TMT-analysis)
     * [Open search analysis](Open-Search-Analysis)
+    * [Step-by-step analysis with Comet](Step-by-step-analysis-with-Comet)
