@@ -228,7 +228,7 @@ The search should be done in a few minutes or less. The search hits are now stor
 ### 4. PeptideProphet
 The next step is to validate the peptide hits with PeptideProphet:
 
-`philosopher peptideprophet --database 2020-03-05-decoys-reviewed-contam-UP000005640.fas --ppm --accmass --expectscore --decoyprobs --decoy rev_ --nonparam 06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.pep.xml`
+`philosopher peptideprophet --database 2020-03-05-decoys-reviewed-contam-UP000005640.fas --ppm --accmass --decoyprobs --decoy rev_ --nonparam 06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.pep.xml`
 
 This will generate a new file called _interact-06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml_.
 
