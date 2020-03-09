@@ -43,7 +43,7 @@ CPTAC3_CCRC_tutorial
 |   |---- 2020-03-05-decoys-reviewed-contam-UP000005640.fas
 ```
 
-Inside each one of the two data set folders, place the 24 mzML files corresponding to all fractions for that data set, e.g.:
+Inside each one of the two data set folders, place the 25 mzML files corresponding to all fractions for that data set, e.g.:
 
 ```
 01CPTAC_CCRCC_Proteome_JHU_20171007
