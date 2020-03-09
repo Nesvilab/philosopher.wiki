@@ -1,5 +1,3 @@
-# Processing a CPTAC data set with Philosopher pipeline
-
 For this example we will see how to process and analyze the Clear Cell Renal Carcinoma (CCRC) cohort data from the third Clinical Proteomic Tumor Analysis Consortium (CPTAC 3) study using Philosopher pipeline with MSFragger database search. These samples are TMT-10 multiplexed and fractionated. Pipeline mode runs all steps of the analysis, to run each step manually, see the [step-by-step tutorial]().
 
 We will need:
@@ -24,7 +22,7 @@ Select the mzML files you want to download, in this example we will use two data
 We don't need to do any file conversion because we are already using the mzML files provided by the consortium, but you will need to unzip/decompress the files.
 
 ## Organize the workspace
-Start by creating a folder for the entire analysis that will be called _CPTAC3_CCRC_tutorial_, inside we will create a folder for each of the two whole proteome multiplexed samples we've downloaded. Inside each of these two folders, there should be 24 mzML files for each fraction of the multiplexed TMT-10 sample.
+Start by creating a folder for the entire analysis that will be called _CPTAC3_CCRC_tutorial_, inside we will create a folder for each of the two whole proteome multiplexed samples we've downloaded. Inside each of these two folders, there should be 25 mzML files for each fraction of the multiplexed TMT-10 sample.
 Create a folder called `bin` for the software tools we will use, a folder called `params` for the configuration file, and a folder called `database` for the protein sequence FASTA file.
 
 The workspace structure should look like this:
