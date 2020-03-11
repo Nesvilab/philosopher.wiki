@@ -24,4 +24,4 @@ Philosopher is partially compatible with 20 different operating systems and arch
 
 ## Why "partially" ?
 
-Third-party software like the _Prophets_ will only work on Linux (Debian and Red Hat-based) and Windows systems. The remaining functions will work on the above list.
+Third-party software like the _Prophets_ will only work on Linux (Debian and Red Hat-based) and Windows systems. All other functions are compatible with this list.
