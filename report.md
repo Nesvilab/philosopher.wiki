@@ -1,4 +1,4 @@
-Organize PSM, peptide and protein reports for easy interpretation
+Create tab-delimited (.tsv) PSM, peptide, and protein reports for easy interpretation
 
 ## Usage
 
