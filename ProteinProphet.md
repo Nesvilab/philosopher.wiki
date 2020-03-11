@@ -1,4 +1,4 @@
-Statistical validation of protein identifications
+Statistical validation of protein identifications with [ProteinProphet](http://proteinprophet.sourceforge.net/)
 
 
 ## Version
