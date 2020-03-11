@@ -1,4 +1,4 @@
-Automatic execution of consecutive analysis steps
+Automatic execution of consecutive analysis steps. Especially useful for analyzing many spectral files across multiple experimental conditions, see this [tutorial](https://github.com/Nesvilab/philosopher/wiki/Pipeline-mode-for-TMT-analysis) for more information.
 
 
 ## Usage
