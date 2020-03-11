@@ -1,4 +1,4 @@
-Aggregate data from multiple experiments and adjusts label-free quantification to accurately account for peptides shared across multiple proteins
+Aggregate data from multiple experiments and adjust label-free quantification for peptides shared across multiple proteins with [Abacus](http://abacustpp.sourceforge.net/)
 
 
 ## Usage
