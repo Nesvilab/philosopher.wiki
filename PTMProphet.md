@@ -1,4 +1,4 @@
-PTM site localization
+PTM site localization probabilities with [PTMProphet](http://www.tppms.org/tools/ptm/)
 
 
 ## Version
