@@ -1,6 +1,6 @@
   * [Home](Home)
   * About
-    * [System requirements](Compatible-Operating-Systems)
+    * [System requirements](System-requirements)
     * [Compatible operating systems](Compatible-Operating-Systems)
     * [Provided software](Provided-Software)
   * Commands
