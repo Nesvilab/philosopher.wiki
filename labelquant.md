@@ -1,4 +1,4 @@
-Protein quantification based on isobaric labeling
+Protein quantification based on isobaric labeling (TMT or iTRAQ).
 
 
 ## Usage
