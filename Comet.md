@@ -1,4 +1,4 @@
-Peptide Spectrum Matching using the Comet database search engine.
+Peptide-Spectrum matching using the [Comet](http://comet-ms.sourceforge.net/) database search engine.
 
 
 ## Version
@@ -30,4 +30,4 @@ Points the location of the parameter file for the analysis.
 
 Execute Comet using the parameter file _param.txt_, and using 2 converted raw files _sample1_ and _sample2_. Comet will analyze them one at a time using the specified parameters.
 
-`philosopher comet --param param.txt sample1.mzml sample2.mzml`
+`philosopher comet --param comet.params sample1.mzml sample2.mzml`
