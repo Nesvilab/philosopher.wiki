@@ -1,4 +1,4 @@
-Multi-level integrative analysis of shotgun proteomic data
+Multi-level integrative analysis of shotgun proteomic data with [iProphet](https://www.ncbi.nlm.nih.gov/pubmed/21876204)
 
 
 ## Version
