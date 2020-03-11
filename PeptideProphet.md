@@ -1,4 +1,4 @@
-Statistical validation of peptide assignments
+Statistical validation of peptide assignments with [PeptideProphet](http://peptideprophet.sourceforge.net/)
 
 
 ## Version
