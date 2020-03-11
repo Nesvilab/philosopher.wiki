@@ -6,7 +6,7 @@
   * Commands
     * [workspace](Workspace)
     * [database](Database)
-    * [comet](Comet)
+    * [Comet](Comet)
     * [PeptideProphet](PeptideProphet)
     * [iProphet](IProphet)
     * [ProteinProphet](ProteinProphet)
