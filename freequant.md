@@ -1,4 +1,4 @@
-Quantify and compare the protein nature and spectral counting values between 2 or more Philosopher results.
+Perform label-free quantification via precursor (MS1) abundances and spectral counting.
 
 
 ## Usage
