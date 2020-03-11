@@ -1,4 +1,4 @@
-Peptide-Spectrum matching using the [Comet](http://comet-ms.sourceforge.net/) database search engine.
+Peptide-spectrum matching using the [Comet](http://comet-ms.sourceforge.net/) database search engine.
 
 
 ## Version
