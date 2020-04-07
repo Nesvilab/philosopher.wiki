@@ -50,7 +50,7 @@ produce Warnings to help troubleshoot potential PTM shuffling or mass difference
 
 Execute a standard analysis on a pepXML file called sample.pep.xml, localizing phosphorylation and oxidation.
 
-`philosopher ptmprophet --mods STY:79.9663,MW:15.9949 sample.pep.xml`
+`philosopher ptmprophet --mods STY:79.9663,M:15.9949 sample.pep.xml`
 
 
 ## FAQ
