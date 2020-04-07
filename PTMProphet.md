@@ -13,6 +13,10 @@ PTMProphet v5.01
 
 ## Flags
 
+`--mods`
+
+Specify modifications to be localized (e.g. `STY:79.9663,MW:15.9949` to localize phosphorylation and oxidation)
+
 `--keepold`
 
 Retain old PTMProphet results in the pepXML file
