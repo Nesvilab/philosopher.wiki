@@ -41,11 +41,12 @@ use specified +/- MS1 ppm tolerance on peptides which may have a slight offset d
 
 produce Warnings to help troubleshoot potential PTM shuffling or mass difference issues
 
+
 ## Example
 
-Execute a standard analysis on a pepXML file called sample.pepxml.
+Execute a standard analysis on a pepXML file called sample.pep.xml, localizing phosphorylation and oxidation.
 
-`philosopher proteinprophet sample.pepxml`
+`philosopher ptmprophet --mods STY:79.9663,MW:15.9949 sample.pep.xml`
 
 
 ## FAQ
