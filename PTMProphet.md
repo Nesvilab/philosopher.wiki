@@ -15,7 +15,7 @@ PTMProphet v5.01
 
 `--mods`
 
-Specify modifications to be localized (e.g. `STY:79.9663,MW:15.9949` to localize phosphorylation and oxidation)
+Specify modifications to be localized (e.g. `STY:79.9663,M:15.9949` to localize phosphorylation and oxidation)
 
 `--keepold`
 
