@@ -1,4 +1,4 @@
-This tutorial describes how to analyze protein-protein interaction (AP-MS) data using `pipeline` for downstream analysis with [REPRINT](https://reprint-apms.org/).
+This tutorial describes how to analyze protein-protein interaction (AP-MS) data using `pipeline` for downstream analysis with [REPRINT](https://reprint-apms.org/). Here we use the built-in search engine Comet for peptide-spectrum matching, but [MSFragger](http://msfragger.nesvilab.org/) can be used instead.
 
 We will need:
 
