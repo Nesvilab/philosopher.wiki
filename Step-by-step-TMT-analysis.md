@@ -119,3 +119,5 @@ As an optional last step, backup your data in case you wish to print the reports
 
 ### Concluding remarks
 We've demonstrated how to run a complete proteomics analysis with TMT quantification using Philosopher. By providing easy access to advanced analysis software and custom processing algorithms, quantitative protein reports can be obtained from LC-MS files in just a few minutes.
+
+**Note: To use these results with TMT-Integrator, you'll also need to do MS1 quantification by runing `philosopher freequant --dir .` before the `labelquant` step**.
