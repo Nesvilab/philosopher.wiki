@@ -86,7 +86,7 @@ The **filter** algorithm can be applied in many different ways, use the `--help`
 
 
 ### 7. Perform label-based quantification
-Filtered search results can now be quantified. Before quantifying each TMT channel, make a new text file and fill it with the following to tell Philosopher what sample is in each TMT channel:
+Filtered search results can now be quantified. Before quantifying each TMT channel, make a new text file called `annotation.txt` and fill it with the following to tell Philosopher what sample is in each TMT channel:
 
 >126 control_1  
 127N treated_1  
@@ -99,11 +99,11 @@ Filtered search results can now be quantified. Before quantifying each TMT chann
 130C control_5  
 131N treated_5  
 
-Save this new file as `annotation.txt`, then run the quantification.
+Save this `annotation.txt` file, then run the quantification.
 
-`philosopher labelquant --plex 10 --dir .` , where the `.` indicates the current workspace.
+`philosopher labelquant --brand tmt --plex 10 --dir .` , where the `.` indicates the current workspace.
 
-For other types of TMT labeling (6, 11, or 16-plex), you would use the appropriate `--plex` value. For iTRAQ experiments, add the `--brand itraq` flag.
+For other types of TMT labeling (6, 11, or 16-plex), use the appropriate `--plex` value. For iTRAQ experiments, use `--brand itraq`.
 
 ### 8. Report the results
 Now we can inspect the results by printing the PSM, peptide, and protein reports:
