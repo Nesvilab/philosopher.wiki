@@ -20,6 +20,7 @@
     * [pipeline](Pipeline)
     * [slack](Slack)
   * Tutorials
+    * [How to Build](How-to-Build)
     * [Philosopher basics](Philosopher-Basics)
     * [Preparing protein sequence databases](How-to-Prepare-a-Protein-Database)
     * [Simple data analysis](Simple-Data-Analysis)
