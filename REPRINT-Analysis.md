@@ -202,6 +202,8 @@ add_Z_user_amino_acid = 0.0000         # added to Z - avg.   0.0000, mono.   0.0
 
 We will do the analysis using the automated **pipeline** mode, which will automatically run all the necessary steps for us. The pipeline mode uses the _philosopher.yml_ configuration file. The configuration file is divided in two sections: the first part contains a list of all the commands the program is able to automate, and the following section contains the specific parameters for individual commands (see the documentation menu for more information on each command). We will set each of the desired commands to _yes_ on the upper part, then we will configure the individual steps. We will use the _philosopher.yml_ file below.
 
+Note that the Abacus command is specified for peptide and protein, which will generate combined summary reports at both levels. The `reprint` option is set to true, which will generate reprint-spc.tsv (spectral count-based) and reprint-int.tsv (intensity-based) files.
+
 ```
 # Philosopher pipeline configuration file.
 #
@@ -460,7 +462,7 @@ abacus:
   proteinProbability: 0.9                      # minimum protein probability (default 0.9)
   peptideProbability: 0.5                      # minimum peptide probability (default 0.5)
   uniqueOnly: false                            # report TMT quantification based on only unique peptides
-  reprint: false                               # create abacus reports using the Reprint format
+  reprint: true                                # create abacus reports using the Reprint format
 
 tmtintegrator:                                 # v1.1.2
 path:                                          # path to TMT-Integrator jar
@@ -503,4 +505,4 @@ Each step will be executed sequentially, and no other commands or input from the
 
 ## Wrapping up
 
-The resulting .tsv tables can be uploaded to [REPRINT](https://reprint-apms.org/) for interaction scoring.
+The resulting .tsv tables can be uploaded to [REPRINT](https://reprint-apms.org/) for interaction scoring using SAINT or SAINTexpress and downstream visualization of the resulting interaction network.
