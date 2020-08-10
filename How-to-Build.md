@@ -8,7 +8,7 @@ The project was designed and developed on a computer running Linux Mint, but the
 
 3. Install [gox](https://github.com/mitchellh/gox). This library allows you to build binaries to dozens of different architectures and systems.
 
-4. Deploy the assets. Assets are the third-party tools included in Philosopher, they are shipped as compacted code files written in machine-language. You can run the commands manually or you can set them in a Makefile (only need to be executed once).
+4. Deploy the assets. Assets are the third-party tools included in Philosopher, they are shipped as compacted code files written in machine-language. You can run the commands manually or copy & paste them from below into a `makefile` (only need to run `make` once).
 
 ```.PHONY: deploy
 deploy:
@@ -39,9 +39,9 @@ deploy:
 	unzip -o lib/obo/unimod/bindata.go.zip -d  lib/obo/unimod/
 ```
 
-5. Build with Go or with gox (the version and build numbers bellow are just examples)
+5. Build with Go or with gox (the version and build numbers below are just examples)
 
-`go build main.go`
+`go build -o philosopher`
 
 `gox -os="linux" -ldflags "-w -s -X main.version=4.00 -X main.build=2020-07-A"`
 
