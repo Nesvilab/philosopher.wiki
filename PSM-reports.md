@@ -1,3 +1,5 @@
+**Column contents in the `psm.tsv` output file are described below:**
+
 `Spectrum` MS/MS spectrum identifier
 
 `Spectrum File` name of originating identification file
