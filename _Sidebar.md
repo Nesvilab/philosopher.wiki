@@ -29,3 +29,8 @@
     * [Open search analysis](Open-Search-Analysis)
     * [Step-by-step analysis with Comet](Step-by-step-analysis-with-Comet)
     * [REPRINT Analysis](REPRINT-Analysis)
+  * Reports
+    * [PSM](PSM-reports)
+    * [Ion](Ion-reports)
+    * [Peptide](Peptide-reports)
+    * [Protein](Protein-reports)
