@@ -31,3 +31,6 @@
     * [REPRINT Analysis](REPRINT-Analysis)
   * Reports
     * [PSM](PSM-reports)
+    * [Ion](Ion-reports)
+    * [Peptide](Peptide-reports)
+    * [Protein](Protein-reports)
