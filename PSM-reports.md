@@ -1,4 +1,4 @@
-**Column contents in the `psm.tsv` output file are described below:**
+**Column contents in the `psm.tsv` output file is described below:**
 
 `Spectrum` MS/MS spectrum identifier
 
@@ -6,7 +6,7 @@
 
 `Peptide` peptide amino acid sequence, no modifications included
 
-`Modified Peptide` peptide sequence including variable modifications
+`Modified Peptide` peptide sequence including modifications
 
 `Peptide Length` number of residues in the peptide sequence
 
@@ -56,7 +56,7 @@
 
 `Protein` protein sequence header
 
-`Protein ID` UniProt protein identifier (primary accession number)
+`Protein ID` Protein identifier (primary accession number)
 
 `Entry Name` protein entry name
 
