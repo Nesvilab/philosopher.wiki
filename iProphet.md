@@ -49,7 +49,7 @@ Use Peptide Length model.
 
 Specify minimum probability of results to report.
 
-`--nNonss`
+`--nonss`
 
 Do not use NSS model.
 
@@ -79,6 +79,6 @@ Run iProphet on several files pepXML files using 6 threads.
 
 ## FAQ
 
-_Do I need TPP installed to run this ?_
+_Do I need TPP installed to run this?_
 
 No
