@@ -21,23 +21,23 @@ Specify file listing peptide categories.
 
 Specify the decoy tag.
 
-`--inNonsi`
+`--nonsi`
 
 Do not use NSI model.
 
-`--inonrs`
+`--nonrs`
 
 Do not use NRS model.
 
-`--inonsm`
+`--nonsm`
 
 Do not use NSM model.
 
-`--inonsp`
+`--nonsp`
 
 Do not use NSP model.
 
-`--isharpnse`
+`--sharpnse`
 
 Use more discriminating model for NSE in SWATH mode (default: Enabled, use NONSE to disable).
 
@@ -79,6 +79,6 @@ Run iProphet on several files pepXML files using 6 threads.
 
 ## FAQ
 
-_Do I need TPP installed for running this ?_
+_Do I need TPP installed to run this ?_
 
 No
