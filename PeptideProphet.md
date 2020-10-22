@@ -57,6 +57,10 @@ Can be used multiple times to specify all charge states to exclude from modeling
 
 Model mass width in Da (default 5.0).
 
+`--minpeplen`
+
+Minimum peptide length not rejected (default 7).
+
 `--minprob`
 
 Minimum probability after first pass of a peptide used for positive RT model (default 0.05).
