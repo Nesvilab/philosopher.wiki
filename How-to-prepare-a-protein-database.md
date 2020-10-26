@@ -33,23 +33,28 @@ philosopher database --annotate <file_name> --prefix <prefix>
 ```
 
 ## Header Formatting
-If you need to run the `--custom` or the `--annotate` command, you may manually inspect the formatted files to ensure it will be compatible with Philosopher, it should follow one of these formats:
+If you need to run the `--custom` or the `--annotate` command, you may manually inspect the formatted files to ensure it will be compatible with Philosopher, it should follow one of these formats (see example for each):
 
-* [UniProt](https://www.uniprot.org/help/fasta-headers)
-* [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=BlastHelp)
-* ENSEMBL
-* Generic
+* [UniProt](https://www.uniprot.org/help/fasta-headers): 
+`>sp|P02489|CRYAA_HUMAN Alpha-crystallin A chain OS=Homo sapiens OX=9606 GN=CRYAA PE=1 SV=2`
 
-Generic means a simple: `>proteinID`
+* [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=BlastHelp): 
+`>NP_000385.1 alpha-crystallin A chain isoform 1 [Homo sapiens]`
+
+* ENSEMBL: 
+`>ENSP00000291554.2 pep chromosome:GRCh38:21:43169008:43172805:1 gene:ENSG00000160202.7 transcript:ENST00000291554.6 gene_biotype:protein_coding transcript_biotype:protein_coding gene_symbol:CRYAA description:crystallin alpha A [Source:HGNC Symbol;Acc:HGNC:2388]`
+
+* or generic: 
+`>P02489`
 
 
 If you are adding you own decoys, they also need to follow a specific formatting; sequences need to be formatted as a whole protein string in FASTA file with a decoy <prefix> (e.g. rev_ or DECOY_) added at the beginning.
 
-Examples of compatible formats: 
-* \>rev_tr|J3KNE0|J3KNE0_HUMAN
-* \>DECOY_tr|J3KNE0|J3KNE0_HUMAN
+Examples of compatible decoy formats: 
+* `>rev_tr|J3KNE0|J3KNE0_HUMAN`
+* `>DECOY_tr|J3KNE0|J3KNE0_HUMAN`
 
-Examples of incompatible formats: 
-* \>tr_REVERSED|J3KNE0|J3KNE0_HUMAN
-* \>tr|fake_J3KNE0|J3KNE0_HUMAN RanBP2-like
-* \>tr|J3KNE0_DECOY|J3KNE0_HUMAN
+Examples of incompatible decoy formats: 
+* `>tr_REVERSED|J3KNE0|J3KNE0_HUMAN`
+* `>tr|fake_J3KNE0|J3KNE0_HUMAN RanBP2-like`
+* `>tr|J3KNE0_DECOY|J3KNE0_HUMAN`
