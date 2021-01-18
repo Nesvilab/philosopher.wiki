@@ -1,12 +1,12 @@
-**Column contents in the `psm.tsv` output file is described below:**
+**A `psm.tsv` file will be generated for each LC-MS input file. Column contents are described below:**
 
-`Spectrum` MS/MS spectrum identifier
+`Spectrum` MS/MS spectrum identifier, follows the format (file name).(scan #).(scan #).(charge)
 
 `Spectrum File` name of originating identification file
 
-`Peptide` peptide amino acid sequence, no modifications included
+`Peptide` peptide amino acid sequence, any modifications not included ('stripped' peptide sequence)
 
-`Modified Peptide` peptide sequence including modifications
+`Modified Peptide` peptide sequence including modifications, modified residues are followed by brackets containing the integer mass (in Da) of the residue plus the modification; blank if peptide is unmodified
 
 `Peptide Length` number of residues in the peptide sequence
 
@@ -14,33 +14,33 @@
 
 `Retention` retention time (in seconds)
 
-`Observed Mass` peptide mass (in Da)
+`Observed Mass` mass of the identified peptide (in Da)
 
-`Calibrated Observed Mass` peptide mass after calibration (in Da)
+`Calibrated Observed Mass` mass of the identified peptide after m/z calibration (in Da)
 
 `Observed M/Z` mass-to-charge ratio of the peptide ion
 
-`Calibrated Observed M/Z` mass-to-charge ratio of the peptide ion after calibration
+`Calibrated Observed M/Z` mass-to-charge ratio of the peptide ion after m/z calibration
 
 `Calculated Peptide Mass` theoretical peptide mass based on identified sequence and modifications
 
 `Calculated M/Z` theoretical peptide mass-to-charge ratio based on identified sequence and modifications
 
-`Delta Mass` difference between calibrated observed peptide mass and calculated peptide mass 
+`Delta Mass` difference between calibrated observed peptide mass and calculated peptide mass (in Da)
 
-`Expectation` expectation value from statistical modeling with PeptideProphet
+`Expectation` expectation value from statistical modeling with PeptideProphet, lower values indicate higher likelihood
 
-`Hyperscore` similarity score between observed and theoretical spectra
+`Hyperscore` similarity score between observed and theoretical spectra, higher values indicate greater similarity
 
-`Nextscore` similarity score of second-highest scoring match for the spectrum
+`Nextscore` similarity score (hyperscore) of second-highest scoring match for the spectrum
 
-`PeptideProphet Probability` confidence score determined by PeptideProphet
+`PeptideProphet Probability` confidence score determined by PeptideProphet, higher values indicate greater confidence
 
 `Number of Enzymatic Termini` 2 = fully-enzymatic, 1 = semi-enzymatic, 0 = non-enzymatic
 
 `Number of Missed Cleavages` number of potential enzymatic cleavage sites within the identified sequence
 
-`Intensity` relative abundance of the precursor ion
+`Intensity` relative abundance (peak intensity) of the precursor ion
 
 `Ion Mobility` TIMS transit time of the precursor ion (1/K<sub>0</sub>)
 
@@ -50,26 +50,26 @@
 
 `Number of Phospho Sites` count of phosphorylation sites within the peptide
 
-`Phospho Site Localization` location and probability of phosphorylation site(s) within the peptide
+`Phospho Site Localization` location and probability (calculated by PTMProphet) of phosphorylation site(s) within the peptide
 
 `Is Unique` whether the identified sequence maps to a single identified protein (`FALSE` if shared between multiple proteins identified in the experiment)
 
-`Protein` protein sequence header
+`Protein` protein sequence header corresponding to the identified peptide sequence; this will be the selected razor protein if the peptide maps to multiple proteins (in this case, other mapped proteins are listed in the 'Mapped Proteins' column)
 
-`Protein ID` Protein identifier (primary accession number)
+`Protein ID` protein identifier (primary accession number) for the selected protein
 
-`Entry Name` protein entry name
+`Entry Name` entry name for the selected protein
 
-`Gene` gene name
+`Gene` gene name for the selected protein
 
-`Protein Description` protein name
+`Protein Description` name of the selected protein
 
-`Mapped Genes` additional genes the peptide may originate from
+`Mapped Genes` additional genes the identified peptide may originate from 
 
-`Mapped Proteins` additional proteins the peptide may originate from
+`Mapped Proteins` additional proteins the identified peptide maps to
 
-`Is Used` whether the PSM is used in protein quantification
+`Is Used` whether the PSM is used in protein quantification ('TRUE' means this PSM's intensity contributes to protein abundance)
 
-`Purity` precursor ion purity
+`Purity` Precurson ion intensity as a percentage of total ion intensity in the MS1 scan.
 
-(additional columns for TMT/iTRAQ experiments, each contains relative reporter ion abundances)
+(additional columns for TMT/iTRAQ channels, where each contains the relative reporter ion abundances for that PSM)
