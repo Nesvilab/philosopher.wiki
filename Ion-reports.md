@@ -1,4 +1,4 @@
-**`ion.tsv` column contents are described below:**
+**`ion.tsv` column contents are described below. Each row represents a peptide sequence identified in a certain charge and modification state.**
 
 `Peptide Sequence` peptide amino acid sequence, any modifications not included ('stripped' peptide sequence)
 
