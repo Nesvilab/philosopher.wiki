@@ -1,4 +1,4 @@
-**An `ion.tsv` file will be generated for each LC-MS input file. Column contents are described below:**
+**`ion.tsv` column contents are described below:**
 
 `Peptide Sequence` peptide amino acid sequence, any modifications not included ('stripped' peptide sequence)
 
