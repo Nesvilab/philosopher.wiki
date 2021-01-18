@@ -1,4 +1,4 @@
-**A `psm.tsv` file will be generated for each LC-MS input file. Column contents are described below:**
+**`psm.tsv` column contents are described below:**
 
 `Spectrum` MS/MS spectrum identifier, follows the format (file name).(scan #).(scan #).(charge)
 
