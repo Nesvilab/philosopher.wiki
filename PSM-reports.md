@@ -1,4 +1,4 @@
-**`psm.tsv` column contents are described below:**
+**`psm.tsv` column contents are described below. Each row contains a peptide-spectrum match (PSM).**
 
 `Spectrum` MS/MS spectrum identifier, follows the format (file name).(scan #).(scan #).(charge)
 
