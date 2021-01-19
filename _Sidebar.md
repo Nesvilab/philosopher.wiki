@@ -34,3 +34,5 @@
     * [Ion](Ion-reports)
     * [Peptide](Peptide-reports)
     * [Protein](Protein-reports)
+    * [Combined Peptide](Combined-peptide-reports)
+    * [Combined Protein](Combined-protein-reports)
