@@ -15,7 +15,7 @@ The commands in this tutorial should be executed in a particular order. Consider
 8. Report
 
 ## Before we start
-For this tutorial, we will use a publicly-available LC-MS data file from a TMT 10-plex unenriched human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the file _06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.mzML_ from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD008952) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD008952)).
+For this tutorial, we will use a publicly-available LC-MS data file from a TMT 10-plex unenriched human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the first file, _01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML_, from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD008952) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD008952)).
 
 Philosopher requires this mzML spectral format for quantification. A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html).
 
@@ -24,7 +24,7 @@ For additional help on any of the Philosopher commands, you can use the `--help`
 
 ### 1. Create a workspace
 (Make sure to use the full path to the Philosopher binary file in place of _philosopher_ in the following steps.)
-Place the _06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.mzML_ in a new folder, which we will call the 'workspace'. We will create the workspace with the Philosopher __workspace__ command, which will enable the program to store processed data in a special binary format for quick access.
+Place the _01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML_ in a new folder, which we will call the 'workspace'. We will create the workspace with the Philosopher __workspace__ command, which will enable the program to store processed data in a special binary format for quick access.
 
 Inside your workspace folder, open a new terminal window and run this command:
 `philosopher workspace --init`
@@ -43,7 +43,7 @@ You should see that a new file was created in the workspace. (**Note: all databa
 
 ### 3. Perform a database search with Comet
 
-Create a _comet.params_ file with the following (make sure to update the FASTA file path):
+Create a _comet.params_ file by running `philosopher comet --print`, then edit the resulting _comet.params_ file to update the FASTA file path and the fixed and variable modifications. (Note that we specify the TMT label as a fixed modification on lysine, and as a variable modification on the peptide N-terminus and S to account for overlabeling.):
 
 ```
 # comet_version 2019.01 rev. 1
@@ -216,33 +216,31 @@ add_Z_user_amino_acid = 0.0000         # added to Z - avg.   0.0000, mono.   0.0
 
 ```
 
-Note that we specify the TMT label as a variable modification on the peptide N-terminus, and as a fixed modification on lysine.
-
 Run the following to launch the Comet search:
 
-`philosopher comet --param comet.params 06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.mzML`
+`philosopher comet --param comet.params 01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML`
 
-The search should be done in a few minutes or less. The search hits are now stored in a file called _06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.pep.xml_.
+The search should be done within a few minutes. The search hits are now stored in a file called _01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml_.
 
 
 ### 4. PeptideProphet
 The next step is to validate the peptide hits with PeptideProphet:
 
-`philosopher peptideprophet --database 2020-03-05-decoys-reviewed-contam-UP000005640.fas --ppm --accmass --decoyprobs --decoy rev_ --nonparam 06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.pep.xml`
+`philosopher peptideprophet --database 2020-03-05-decoys-reviewed-contam-UP000005640.fas --ppm --accmass --decoyprobs --decoy rev_ --nonparam 01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml`
 
-This will generate a new file called _interact-06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml_.
+This will generate a new file called _interact-01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml_.
 
 
 ### 5. ProteinProphet
 Next, perform protein inference and generate a protXML file:
 
-`philosopher proteinprophet interact-06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.pep.xml`
+`philosopher proteinprophet interact-01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml`
 
 
 ### 6. Filter and estimate FDR
 Now we have all necessary files to filter our data using the FDR approach:
 
-`philosopher filter --razor --pepxml interact-06_CPTAC_TMTS1-NCI7_Z_JHUZ_20170509_LUMOS.pep.xml --protxml interact.prot.xml`
+`philosopher filter --razor --pepxml interact-01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.pep.xml --protxml interact.prot.xml`
 
 The **filter** algorithm can be applied in many different ways, use the `--help` flag and choose the best method to analyze your data. Scoring results will be shown in the console, and all processed data will be stored in your workspace for further analysis.
 
