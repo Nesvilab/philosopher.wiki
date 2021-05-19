@@ -339,7 +339,7 @@ Database Search:                                 # MSFragger 3.1 & Comet
   
 Peptide Validation:                              # PeptideProphet v5.2
   concurrent: false                              # Concurrent execution of multiple instaces
-  extension: pepXML                              # pepXML file extension
+  extension: pep.xml                              # pepXML file extension
   clevel: 0                                      # set Conservative Level in neg_stdev from the neg_mean, low numbers are less conservative, high numbers are more conservative
   accmass: true                                  # use Accurate Mass model binning
   decoyprobs: true                               # compute possible non-zero probabilities for Decoy entries on the last iteration
