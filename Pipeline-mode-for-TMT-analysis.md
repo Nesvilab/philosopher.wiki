@@ -134,9 +134,9 @@ Integrated Reports: yes
 Integrated Isobaric Quantification: yes
 
 Database Search:
-protein_database: add the protein FASTA file name here.
+protein_database: [add the protein FASTA file name here]
 search_engine: msfragger
-path: add the MSFragger binary file path here.
+path: [add the MSFragger binary file path here]
 precursor_mass_lower: -20
 precursor_mass_upper: 20
 isotope_error: -1/0/1/2/3
