@@ -1,6 +1,6 @@
 Proteomics pipelines and toolkits like Philosopher rely on properly formatted protein sequence databases to correctly identify peptides. Here are some tips on how to prepare a protein database for your experiment.
 
-## If you do not have a protein sequence database: `--id`
+## If you do not already have a protein sequence database: `--id`
 
 Run Philosopher from the command line to download one from UniProt by executing the following two commands:
 
@@ -9,21 +9,30 @@ philosopher workspace --init
 philosopher database --reviewed --contam --id UP000005640
 ```
 
-This will generate a human UniProt/SwissProt (i.e. reviewed sequences only) database, with common contaminants and decoys added (with a default decoy prefix rev_). If you would like to use the full UniProt, remove the `--reviewed` tag.
+This will generate a human UniProt/SwissProt (i.e. reviewed sequences only) database, with common contaminants and decoys added (with a default decoy prefix rev_). If you would like to use the full (unreviewed) UniProt proteome, remove the `--reviewed` tag.
 
 For mouse, for example, use the proteome ID UP000000589. To find the proteome ID for other organisms, search within the [UniProt proteomes](https://www.uniprot.org/proteomes/).
 
+To combine multiple proteomes, provide a comma-separated list, e.g.:
 
-## If you have your own database, without decoys and contaminants: `--custom`
+```
+philosopher workspace --init
+philosopher database --reviewed --contam --id UP000005640,UP000000625,UP000002311
+```
 
-Add decoys and contaminants and format it for FragPipe using the following commands:
+to generate a database with the human, yeast, and _E. coli_ proteomes.
+
+## If you have your own database without decoys and contaminants: `--custom`
+
+Add decoys and contaminants and format it for FragPipe/philosopher using the following commands:
 
 ```
 philosopher workspace --init 
 philosopher database --custom <file_name> --contam 
 ```
 
-## If you have your own database, with decoys and contaminants: `--annotate`
+
+## If you have your own database with decoys and contaminants: `--annotate`
 
 Reformat it for FragPipe using the following commands:
 
@@ -32,7 +41,8 @@ philosopher workspace --init
 philosopher database --annotate <file_name> --prefix <prefix>
 ```
 
-## Header Formatting
+
+## Header formatting
 If you need to run the `--custom` or the `--annotate` command, you may manually inspect the formatted files to ensure it will be compatible with Philosopher, it should follow one of these formats (see example for each):
 
 * [UniProt](https://www.uniprot.org/help/fasta-headers): 
