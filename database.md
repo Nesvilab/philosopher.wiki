@@ -61,7 +61,7 @@ Prepare a custom protein FASTA file from an existing database, adding decoys and
 
 Download the complete human proteome and add external spike-in sequences from an existing FASTA file.
 
-`philosopher database --id UP000005640 -add spikes.fas`
+`philosopher database --id UP000005640 --add spikes.fas`
 
 Download all reference sequences from the Human proteome, contaminants will be added, but no decoy sequences will be added.
 
