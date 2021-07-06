@@ -31,7 +31,7 @@ Path to the database file.
 
 `--decoy`
 
-Semi-supervised mode, protein name prefix to identify Decoy entries.
+Semi-supervised mode, protein name prefix to identify Decoy entries ("rev_" by default).
 
 `--decoyprobs`
 
