@@ -17,7 +17,7 @@ The commands in this tutorial should be executed in a particular order. Consider
 ## Before we start
 For this tutorial, we will use a publicly-available LC-MS data file from a TMT 10-plex unenriched human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the first file, _01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML_, from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD008952) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD008952)).
 
-Philosopher requires this mzML spectral format for quantification. A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html).
+Philosopher requires this mzML spectral format for quantification. A tutorial on raw file conversion can be found [here](https://fragpipe.nesvilab.org/docs/tutorial_convert.html).
 
 For additional help on any of the Philosopher commands, you can use the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command.
 
