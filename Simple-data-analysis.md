@@ -16,7 +16,7 @@ The commands in this tutorial should be executed in a particular order. Consider
 ## Before we start
 For this tutorial, we will use a publicly-available LC-MS data file from a human cell line sample described [in this publication](https://pubs.acs.org/doi/10.1021/acs.jproteome.8b00165). Download the file _20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.raw_ from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD014124) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD014124)).
 
-You can choose to use the .raw spectral format, or you can convert it to the mzML format (which is needed for quantification). A tutorial on raw file conversion can be found [here](https://fragpipe.nesvilab.org/tutorial_convert.html).
+You can choose to use the .raw spectral format, or you can convert it to the mzML format (which is needed for quantification). A tutorial on raw file conversion can be found [here](https://fragpipe.nesvilab.org/docs/tutorial_convert.html).
 
 For additional help on any of the Philosopher commands, you can use the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command.
 
