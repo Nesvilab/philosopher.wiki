@@ -16,7 +16,7 @@ The commands in this tutorial should be executed in a particular order. Consider
 ## Before we start
 As an example data set, we will use a publicly-available LC-MS data file from a human protein sample described [in this publication](https://www.ncbi.nlm.nih.gov/pubmed?term=29718670). Download the file _06_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.raw_ from the dataset [FTP location](ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD008952) (the full listing is [here](http://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD008952)).
 
-You can choose to use the .raw spectral format, or you can convert it to the mzML format (needed for quantification). A tutorial on raw file conversion can be found [here](https://msfragger.nesvilab.org/tutorial_convert.html).
+You can choose to use the .raw spectral format, or you can convert it to the mzML format (needed for quantification). A tutorial on raw file conversion can be found [here](https://fragpipe.nesvilab.org/docs/tutorial_convert.html).
 
 If you need help with the commands, you can run them using the `--help` flag (e.g. `philosopher workspace --help`), which will provide a description of all available flags for each command.
 
@@ -91,4 +91,4 @@ As an optional last step, backup your data in case you wish to print the reports
 
 
 ### Concluding remarks
-We've demonstrated how to run a complete proteomics analysis using Philosopher. By providing easy access to advanced analysis software and custom processing algorithms, protein reports can be obtained from LC-MS files in just a few minutes. Note that label-free or label-based quantification can also be performed on open search results (between `filter` and `report` steps), see [freequant](https://github.com/Nesvilab/philosopher/wiki/Freequant) and [labelquant](https://github.com/Nesvilab/philosopher/wiki/Labelquant) for more information. The .mzML file format must be used for quantification, see the [msconvert tutorial](https://msfragger.nesvilab.org/tutorial_convert.html).
+We've demonstrated how to run a complete proteomics analysis using Philosopher. By providing easy access to advanced analysis software and custom processing algorithms, protein reports can be obtained from LC-MS files in just a few minutes. Note that label-free or label-based quantification can also be performed on open search results (between `filter` and `report` steps), see [freequant](https://github.com/Nesvilab/philosopher/wiki/Freequant) and [labelquant](https://github.com/Nesvilab/philosopher/wiki/Labelquant) for more information. The .mzML file format must be used for quantification, see the [msconvert tutorial](https://fragpipe.nesvilab.org/docs/tutorial_convert.html).
