@@ -8,7 +8,7 @@ Philosopher uses the concept of a workspace, where all processed and parsed data
 
 `--analytics`
 
-reports when a workspace is created for usage estimation (default true). See the [analytics page](Analytics.md) for more information.
+Reports when a workspace is created for usage estimation (default true). See the [analytics page](Analytics.md) for more information.
 
 `--init`
 
@@ -16,8 +16,12 @@ Initialize the workspace. Should be executed on the directory where the experime
 
 `--backup`
 
-Create a backup of the experiment meta data in .zip format.
+Create a backup of the experiment metadata in .zip format.
 
 `--clean`
 
-Remove the workspace and all meta data. Experimental file are kept intact.
+Remove the workspace and all metadata. Experimental file are kept intact.
+
+`--temp`
+
+Define a custom temporary folder for Philosopher.
