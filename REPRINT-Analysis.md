@@ -3,7 +3,7 @@ This tutorial describes how to analyze protein-protein interaction (AP-MS) data 
 We will need:
 
 * Spectral files in mzML format
-* [Philosopher](https://philosopher.nesvilab.org/) (version 4.0.0)
+* [Philosopher](https://philosopher.nesvilab.org/) (version 4.1.1)
 
 Please note: The commands shown below are formatted for Linux. For Windows, you will need to adjust folder separators from '/' to '\\'.
 
@@ -40,11 +40,28 @@ We will do the analysis using the automated **pipeline** mode, which will automa
 
 `philosopher pipeline --print`
 
-The configuration file is divided in two sections: the first part contains a list of all the commands ('Steps') the program is able to automate, and the following section contains the parameters specific to each of these commands. For this tutorial, we will database searching, peptide validation, protein inference, label-free quantification, FDR filtering, and generate individual and combined reports. Open and edit the configuration file to set these steps to 'yes', the paths to the protein database and the comet.params file, the Peptide Validation file extension to 'pep.xml', and `reprint: true` in the Integrated Reports section. See the example philosopher.yml file below:
+The configuration file is divided in two sections: the first part contains a list of all the commands ('Steps') the program is able to automate, and the following section contains specific parameters for each command. For this tutorial, we will perform database searching, peptide validation, protein inference, label-free quantification, FDR filtering, and generate individual and combined reports. Open and edit the configuration file to set each of these steps to 'yes'. Provide the path to the protein database, set the search engine to 'comet'.
+
+Also make the following changes:
+
+`comet:` section
+* set `param: comet.params`
+* change `extension: mzML` to `raw: mzML` (this last one is a typo that will be fixed in the next release)
+
+`Peptide Validation:` section
+* set `extension: pep.xml`
+
+`FDR Filtering:` section
+* set `razor: true`
+
+`Integrated Reports` section
+* set `reprint: true`
+
+See the example philosopher.yml file below:
 
 ```
 # Philosopher pipeline configuration file
-# Version 3.6.0
+# Version 4.1.1
 #
 # The pipeline mode automates the processing done by Philosopher and other tools. First, check
 # the steps you want to execute in the commands section and change them to
@@ -65,52 +82,62 @@ slackUserID:                                     # specify a user ID for a direc
 
 Steps:
   Database Search: yes                           # peptide to spectrum matching with Comet or MSFragger
-  Peptide Validation: yes                         # peptide assignment validation with PeptideProphet
+  Peptide Validation: yes                        # peptide assignment validation with PeptideProphet
   PTM Localization: no                           # PTM site localization with PTMProphet
-  Protein Inference: yes                          # protein identification validation with ProteinProphet
-  Label-Free Quantification: yes                  # precursor label-free quantification inspired by moFF
+  Protein Inference: yes                         # protein identification validation with ProteinProphet
+  Label-Free Quantification: yes                 # precursor label-free quantification inspired by moFF
   Isobaric Quantification: no                    # isobaric labeling-based relative quantification for TMT and iTRAQ
   Bio Cluster Quantification: no                 # protein report based on Uniprot protein clusters
-  FDR Filtering: yes                              # statistical filtering, validation and false discovery r ates assessment
-  Individual Reports: yes                         # multi-level reporting for both narrow-searches and open-searches
-  Integrated Reports: yes                         # combined analysis of LC-MS/MS results inspired by Abacus
+  FDR Filtering: yes                             # statistical filtering, validation and false discovery r ates assessment
+  Individual Reports: yes                        # multi-level reporting for both narrow-searches and open-searches
+  Integrated Reports: yes                        # combined analysis of LC-MS/MS results inspired by Abacus
   Integrated Isobaric Quantification: no         # integrates channel abundances from multiple isobaric-tagged samples with TMT-Integrator                        
 
-Database Search:                                 # MSFragger 3.1 & Comet
-  protein_database: /path/to/2021-05-18-decoys-reviewed-contam-UP000005640.fas  # path to the target-decoy protein database
+Database Search:                                 # MSFragger-3.4 & Comet v2019011
+  protein_database: /path/to/FASTA               # path to the target-decoy protein database
   decoy_tag: rev_                                # prefix tag used added to decoy sequences
   contaminant_tag: false                         # prefix tag used added to decoy sequences
   search_engine: comet                           # search engine options include "comet" and "msfragger"
   comet:                                         # Comet v2019011
     noindex: true                                # skip mzML file indexing
-    param: /path/to/comet.params   # comet parameter file (default "comet.params.txt")
+    param: comet.params                          # comet parameter file (default "comet.params.txt")
     raw: mzML                                    # format of the spectra file
-  msfragger:                                     # MSFragger v3.0
+  msfragger:                                     # MSFragger v3.3
     path:                                        # path to MSFragger jar
     memory: 8                                    # how much memory in GB to use
     param:                                       # MSFragger parameter file
-    raw: mzML                                    # spectra format
-    num_threads: 0                               # 0=poll CPU to set num threads; else specify num threads directly (max 64)
-    precursor_mass_lower: -50                    # lower bound of the precursor mass window
-    precursor_mass_upper: 50                     # upper bound of the precursor mass window
+    extension: mzML                              # spectra format
+    num_threads: 0                               # number of CPU threads to use. 0=poll CPU to set num threads
+    precursor_mass_lower: -20                    # lower bound of the precursor mass window
+    precursor_mass_upper: 20                     # upper bound of the precursor mass window
     precursor_mass_units: 1                      # 0=Daltons, 1=ppm
+    data_type: 0                                 # 0 for DDA, 1 for DIA, 2 for DIA-narrow-window
     precursor_true_tolerance: 20                 # true precursor mass tolerance (window is +/- this value)
     precursor_true_units: 1                      # 0=Daltons, 1=ppm
     fragment_mass_tolerance: 20                  # fragment mass tolerance (window is +/- this value)
     fragment_mass_units: 1                       # fragment mass tolerance units (0 for Da, 1 for ppm)
     calibrate_mass: 2                            # 0=Off, 1=On, 2=On and find optimal parameters
-    deisotope: 1                                 # activates deisotoping.
+    use_all_mods_in_first_search: 0              # use all variable modifications in first search (0 for No, 1 for Yes).
+    write_calibrated_mgf: 0                      # write calibrated MS2 scan to a MGF file (0 for No, 1 for Yes)
     isotope_error: 0/1/2                         # 0=off, 0/1/2 (standard C13 error)
     mass_offsets: 0                              # allow for additional precursor mass window shifts. Multiplexed with isotope_error. mass_offsets = 0/79.966 can be used as a restricted ‘open’ search that looks for unmodified and phosphorylated peptides (on any residue)
-    precursor_mass_mode: selected                # selected or isolated
+    restrict_deltamass_to: all                   # specify amino acids on which delta masses (mass offsets or search modifications) can occur. Allowed values are single letter codes (e.g. ACD), must
+    precursor_mass_mode: selected                # one of isolated/selected/corrected.
     localize_delta_mass: 0                       # this allows shifted fragment ions - fragment ions with mass increased by the calculated mass difference, to be included in scoring
     delta_mass_exclude_ranges: (-1.5,3.5)        # exclude mass range for shifted ions searching
     fragment_ion_series: b,y                     # ion series used in search
-    search_enzyme_name: Trypsin                  # name of enzyme to be written to the pepXML file
-    search_enzyme_cutafter: KR                   # residues after which the enzyme cuts
-    search_enzyme_butnotafter: P                 # residues that the enzyme will not cut before
+    ion_series_definitions:                      # user defined ion series. (Example: b* N -17.026548;b0 N -18.010565)
+    search_enzyme_name_1: Trypsin                # Name of the first enzyme.
+    search_enzyme_cut_1: KR                      # First enzyme's cutting amino acid.
+    search_enzyme_nocut_1: P                     # First enzyme's protecting amino acid.
+    allowed_missed_cleavage_1: 2                 # First enzyme's allowed number of missed cleavages per peptide. Maximum value is 5.
+    search_enzyme_sense_1: C                     # First enzyme's cutting terminal.
+    search_enzyme_name_2:                        # Name of the second enzyme.
+    search_enzyme_cut_2:                         # Second enzyme's cutting amino acid.
+    search_enzyme_nocut_2:                       # Second enzyme's protecting amino acid.
+    allowed_missed_cleavage_2:                   # Second enzyme's allowed number of missed cleavages per peptide. Maximum value is 5.
+    search_enzyme_sense_2: C                     # Second enzyme's cutting terminal.
     num_enzyme_termini: 2                        # 2 for enzymatic, 1 for semi-enzymatic, 0 for nonspecific digestion
-    allowed_missed_cleavage: 1                   # maximum value is 5
     clip_nTerm_M: 1                              # specifies the trimming of a protein N-terminal methionine as a variable modification (0 or 1)
     variable_mod_01: 15.99490 M 3                # variable modification
     variable_mod_02: 42.01060 [^ 1               # variable modification
@@ -122,6 +149,7 @@ Database Search:                                 # MSFragger 3.1 & Comet
     allow_multiple_variable_mods_on_residue: 0   # static mods are not considered
     max_variable_mods_per_peptide: 3             # maximum of 5
     max_variable_mods_combinations: 5000         # maximum of 65534, limits number of modified peptides generated from sequence
+    mass_diff_to_variable_mod: 0		 # put mass diff as a variable modification. 0 for no; 1 for yes and change the original mass diff and the calculated mass accordingly; 2 for yes but do not change the original mass diff.
     output_file_extension: pepXML                # file extension of output files
     output_format: pepXML                        # file format of output files (pepXML or tsv)
     output_report_topN: 1                        # reports top N PSMs per input spectrum
@@ -137,8 +165,11 @@ Database Search:                                 # MSFragger 3.1 & Comet
     zero_bin_accept_expect: 0                    # boost top zero bin entry to top if it has expect under 0.01 - set to 0 to disable
     zero_bin_mult_expect: 1                      # disabled if above passes - multiply expect of zero bin for ordering purposes (does not affect reported expect)
     add_topN_complementary: 0                    # inserts complementary ions corresponding to the top N most intense fragments in each experimental spectra
+    check_spectral_files: 1                      # check the spectral files before searching.
     minimum_peaks: 15                            # required minimum number of peaks in spectrum to search (default 10)
-    use_topN_peaks: 100                          # pre-process experimental spectrum to only use top N peaks
+    use_topN_peaks: 150                          # pre-process experimental spectrum to only use top N peaks
+    deisotope: 1                                 # activates deisotoping.
+    deneutralloss: 1                             # performs deneutrallossing or not (0=no, 1=yes)
     min_fragments_modelling: 2                   # minimum number of matched peaks in PSM for inclusion in statistical modeling
     min_matched_fragments: 4                     # minimum number of matched peaks for PSM to be reported
     minimum_ratio: 0.01                          # filters out all peaks in experimental spectrum less intense than this multiple of the base peak intensity
@@ -146,10 +177,8 @@ Database Search:                                 # MSFragger 3.1 & Comet
     remove_precursor_peak: 0                     # remove precursor peaks from tandem mass spectra. 0=not remove; 1=remove the peak with precursor charge; 2=remove the peaks with all charge states.
     remove_precursor_range: -1.5,1.5             # m/z range in removing precursor peaks. Unit: Da.
     intensity_transform: 0                       # transform peaks intensities with sqrt root. 0=not transform; 1=transform using sqrt root.
-    mass_diff_to_variable_mod: 0			           # Put mass diff as a variable modification. 0 for no; 1 for yes and change the original mass diff and the calculated mass accordingly; 2 for yes but do not change the original mass diff.
-    labile_search_mode: "off"                    # type of search (nglycan, labile, or off). Off means non-labile/typical search.
-    restrict_deltamass_to: all                   # Specify amino acids on which delta masses (mass offsets or search modifications) can occur. Allowed values are single letter codes (e.g. ACD), must
-    diagnostic_intensity_filter: 0			         # [nglycan/labile search_mode only]. Minimum relative intensity for SUM of all detected oxonium ions to achieve for spectrum to contain diagnostic fragment evidence. Calculated relative to spectrum base peak. 0 <= value.
+    labile_search_mode: off                      # type of search (nglycan, labile, or off). Off means non-labile/typical search.
+    diagnostic_intensity_filter: 0		 # [nglycan/labile search_mode only]. Minimum relative intensity for SUM of all detected oxonium ions to achieve for spectrum to contain diagnostic fragment evidence. Calculated relative to spectrum base peak. 0 <= value.
     Y_type_masses:                               # [nglycan/labile search_mode only]. Specify fragments of labile mods that are commonly retained on intact peptides (e.g. Y ions for glycans). Only used if 'Y' is included in fragment_ion_series.
     diagnostic_fragments:                        # [nglycan/labile search_mode only]. Specify diagnostic fragments of labile mods that appear in the low m/z region. Only used if diagnostic_intensity_filter > 0.
     add_Cterm_peptide: 0.000000                  # c-term peptide fixed modifications
@@ -179,7 +208,7 @@ Database Search:                                 # MSFragger 3.1 & Comet
   
 Peptide Validation:                              # PeptideProphet v5.2
   concurrent: false                              # Concurrent execution of multiple instaces
-  extension: pep.xml                              # pepXML file extension
+  extension: pep.xml                             # pepXML file extension
   clevel: 0                                      # set Conservative Level in neg_stdev from the neg_mean, low numbers are less conservative, high numbers are more conservative
   accmass: true                                  # use Accurate Mass model binning
   decoyprobs: true                               # compute possible non-zero probabilities for Decoy entries on the last iteration
@@ -264,6 +293,7 @@ Label-Free Quantification:                       # Freequant
   retentionTimeWindow: 3                         # specify the retention time window for xic (minute) (default 3)
   tolerance: 10                                  # m/z tolerance in ppm (default 10)
   raw: false                                     # read raw files instead of converted mzML, or mzXML
+  faims: false                                   # use FAIMS information for the quantification
 
 Isobaric Quantification:                         # Labelquant
   bestPSM: false                                 # select the best PSMs for protein quantification
@@ -289,7 +319,7 @@ FDR Filtering:                                   # Filter
   peptideProbability: 0.7                        # top peptide probability threshold for the FDR filtering (default 0.7)
   proteinProbability: 0.5                        # protein probability threshold for the FDR filtering (not used with the razor algorithm) (default 0.5)
   peptideWeight: 1                               # threshold for defining peptide uniqueness (default 1)
-  razor: false                                   # use razor peptides for protein FDR scoring
+  razor: true                                    # use razor peptides for protein FDR scoring
   picked: false                                  # apply the picked FDR algorithm before the protein scoring
   mapMods: false                                 # map modifications acquired by an open search
   models: false                                  # print model distribution
@@ -306,9 +336,9 @@ Integrated Reports:                              # Abacus
   proteinProbability: 0.9                        # minimum protein probability (default 0.9)
   peptideProbability: 0.5                        # minimum peptide probability (default 0.5)
   uniqueOnly: false                              # report TMT quantification based on only unique peptides
-  reprint: false                                 # create abacus reports using the Reprint format
+  reprint: true                                  # create abacus reports using the Reprint format
 
-Integrated Isobaric Quantification:              # TMT-Integrator v1.1.10
+Integrated Isobaric Quantification:              # TMT-Integrator v3.2.0
   path:                                          # path to TMT-Integrator jar
   memory: 6                                      # memory allocation, in Gb
   output:                                        # the location of output files
@@ -335,13 +365,14 @@ Integrated Isobaric Quantification:              # TMT-Integrator v1.1.10
   add_Ref: -1                                    # add an artificial reference channel if there is no reference channel (-1: don't add the reference; 0: use summation as the reference; 1: use average as the reference; 2: use median as the reference)
   max_pep_prob_thres: 0                          # the threshold for maximum peptide probability
   min_ntt: 0                                     # minimum allowed number of enzymatic termini
+  aggregation_method: 0                          # the aggregation method from the PSM level to the specified level (0: median, 1: weighted-ratio)
   ```
 
 
 
 ## Run the pipeline
 
-To start the pipeline, run Philosopher with the `pipeline` command, passing each of the folders containing the files we want to analyze, e.g.:
+To start the pipeline, run Philosopher with the `pipeline` command, passing each of the folders containing the files to be analyzed, e.g.:
 
 `philosopher pipeline --config philosopher.yml CONTROL_1 CONTROL_2 CONTROL_3 HDAC5_1 HDAC5_2 HDAC5_3`
 
