@@ -20,6 +20,10 @@ Process a ready-to-use database.
 
 Add 116 common contaminants found in LC-MS/MS experiments. More information can be found [here](http://www.thegpm.org/crap/).
 
+`--contamprefix`
+
+Mark the contaminant sequences with a prefix tag when downloading from Uniprot.
+
 `--custom`
 
 Skips the downloading of a fresh database and use an existing one instead. The custom file will also be used to create decoys and contaminants if desired.
