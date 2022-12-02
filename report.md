@@ -20,6 +20,8 @@ Create an output compatible to MSstats
 
 Create a mzID output
 
+`--removecontam`
+remove contaminants from the reports
 
 ## Example
 
