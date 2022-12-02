@@ -22,7 +22,7 @@ Add 116 common contaminants found in LC-MS/MS experiments. More information can 
 
 `--contamprefix`
 
-Mark the contaminant sequences with a prefix tag when downloading from Uniprot.
+Mark the contaminant sequences with a prefix tag when downloading from Uniprot. This option only works when fetching a database from UniProt using the id flag)
 
 `--custom`
 
