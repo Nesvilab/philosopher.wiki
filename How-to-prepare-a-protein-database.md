@@ -54,6 +54,8 @@ If you need to run the `--custom` or the `--annotate` command, you may manually 
 * ENSEMBL: 
 `>ENSP00000291554.2 pep chromosome:GRCh38:21:43169008:43172805:1 gene:ENSG00000160202.7 transcript:ENST00000291554.6 gene_biotype:protein_coding transcript_biotype:protein_coding gene_symbol:CRYAA description:crystallin alpha A [Source:HGNC Symbol;Acc:HGNC:2388]`
 
+Note: the protein description text (e.g. "crystallin alpha A") should not contain any commas or special characters, as it may result in incorrect parsing of the entry by Philosopher  
+
 * or generic: 
 `>P02489`
 
