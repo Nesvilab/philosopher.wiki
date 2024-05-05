@@ -1,10 +1,9 @@
 ### Welcome to the Philosopher wiki!
 
-#### Philosopher provides easy access to third-party tools and custom algorithms for proteomics analysis, from database searching to functional protein reports. Philosopher is also well-equipped for open search analysis, providing extended versions of PeptideProphet and ProteinProphet for peptide validation and protein inference. To date, Philosopher is the only proteomics toolkit that allows you to process and analyze closed and open search results.
+#### Philosopher is a fast, easy-to-use, scalable, and versatile data analysis software for mass spectrometry-based proteomics. It is also a depencency-free wraper of Trans-Proteomic Pipeline (PeptideProphet, iProphet, PTMProphet, and ProteinProphet).
+
 
 - Sequence database downloading and formatting
-
-- Peptide-spectrum matching with Comet, compatibility with other search engines such as [MSFragger](https://msfragger.nesvilab.org/)
 
 - Peptide assignment validation with PeptideProphet
 
@@ -13,8 +12,6 @@
 - Localization of post-translational modifications with PTMProphet
 
 - Protein inference with ProteinProphet
-
-- Open search result validation
 
 - FDR filtering with custom algorithms
 
@@ -27,8 +24,6 @@
 - Label-free quantification via spectral counting and MS1 intensities
 
 - Label-based quantification using TMT isobaric tags
-
-- Clustering analysis for proteomics results
 
 - Multi-level detailed reports including peptides, ions, and proteins
 

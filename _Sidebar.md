@@ -6,7 +6,6 @@
   * Commands
     * [workspace](Workspace)
     * [database](Database)
-    * [Comet](Comet)
     * [PeptideProphet](PeptideProphet)
     * [iProphet](IProphet)
     * [ProteinProphet](ProteinProphet)
@@ -21,14 +20,7 @@
     * [slack](Slack)
   * Tutorials
     * [How to Build](How-to-Build)
-    * [Philosopher basics](Philosopher-Basics)
     * [Preparing protein sequence databases](How-to-Prepare-a-Protein-Database)
-    * [Simple data analysis](Simple-Data-Analysis)
-    * [Step-by-step TMT analysis](Step-by-step-TMT-Analysis)
-    * [Pipeline for TMT analysis](Pipeline-mode-for-TMT-analysis)
-    * [Open search analysis](Open-Search-Analysis)
-    * [Step-by-step analysis with Comet](Step-by-step-analysis-with-Comet)
-    * [REPRINT Analysis](REPRINT-Analysis)
   * Reports
     * [PSM](PSM-reports)
     * [Ion](Ion-reports)

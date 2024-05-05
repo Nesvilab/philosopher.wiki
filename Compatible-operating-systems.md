@@ -1,27 +1,3 @@
-Philosopher is partially compatible with 20 different operating systems and architectures:
-
-* linux/mipsle
-* darwin/386
-* linux/arm
-* freebsd/386
-* freebsd/amd64
-* openbsd/386
-* windows/386
-* linux/amd64
-* openbsd/amd64
-* netbsd/arm
 * windows/amd64
-* freebsd/arm
-* netbsd/386
-* netbsd/amd64
-* linux/mips64le
-* linux/s390x
-* linux/mips64
-* darwin/amd64
-* linux/386
-* linux/mips
+* linux/amd64
 
-
-## Why "partially" ?
-
-Third-party software like the _Prophets_ will only work on Linux (Debian and Red Hat-based) and Windows systems. All other functions are compatible with this list.

@@ -1,7 +1,5 @@
 Philosopher provides easy access to the following third-party software:
 
-* [Comet](http://onlinelibrary.wiley.com/doi/10.1002/pmic.201200439/abstract)
-
 * [PeptideProphet](http://peptideprophet.sourceforge.net/pep-proph.pdf)
 
 * [ProteinProphet](http://proteinprophet.sourceforge.net/prot-proph.pdf)
