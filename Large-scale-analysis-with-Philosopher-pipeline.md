@@ -3,8 +3,8 @@ For this example we will see how to process and analyze the Clear Cell Renal Car
 We will need:
 
 * [Philosopher](https://philosopher.nesvilab.org) (version 2.1.1 or higher)
-* [MSFragger](http://msfragger.nesvilab.org) (version 2.3 or higher)
-* [TMT-Integrator](http://tmt-integrator.nesvilab.org) (version 2.3 or higher)
+* [MSFragger](https://msfragger.nesvilab.org/) (version 2.3 or higher)
+* [TMT-Integrator](https://tmt-integrator.nesvilab.org) (version 2.3 or higher)
 * [Java 8 Runtime Environment](https://www.java.com/en/download/manual.jsp) (required by MSFragger)
 * mzML files from the Clear Cell Renal Carcinoma data set from CPTAC 3 (instructions for download below)
 * A protein sequence database (see [this example](https://github.com/Nesvilab/philosopher/wiki/How-to-Prepare-a-Protein-Database))
@@ -15,7 +15,7 @@ We ran this example on a Linux Red Hat 7, so the commands shown below are Linux 
 
 
 ## Download the data set
-The CPTAC 3 data can be downloaded from [the NIH/CPTAC data portal](https://cptac-data-portal.georgetown.edu/cptac/s/S044), which may require installation of the IBM Aspera Connect browser extension and application. You'll also need to agree to the terms of use.
+The CPTAC 3 data can be downloaded from [the NIH/CPTAC data portal](https://pdc.cancer.gov/study-summary/S044), which may require installation of the IBM Aspera Connect browser extension and application. You'll also need to agree to the terms of use.
 
 Select the mzML files you want to download, in this example we will use the 'Proteome' (non-phospho enriched) fraction. We don't need to do any file conversion because we are already using the mzML files provided by the consortium, but you will need to unzip/decompress the files.
 

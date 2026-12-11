@@ -32,4 +32,4 @@ The name of the bot (default "Philosopher").
 
 _Who can I generate an API token ?_
 
-Please follow the Slack instructions found [here](https://get.slack.help/hc/en-us/articles/215770388-Create-and-regenerate-API-tokens)
+Please follow the Slack instructions found [here](https://slack.com/help/articles/215770388-Create-and-regenerate-API-tokens)

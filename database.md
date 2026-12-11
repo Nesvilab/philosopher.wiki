@@ -18,7 +18,7 @@ Process a ready-to-use database.
 
 `--contam`
 
-Add 116 common contaminants found in LC-MS/MS experiments. More information can be found [here](http://www.thegpm.org/crap/).
+Add 116 common contaminants found in LC-MS/MS experiments. More information can be found [here](https://www.thegpm.org/crap/).
 
 `--contamprefix`
 
@@ -76,4 +76,4 @@ Download all reference sequences from the Human proteome, contaminants will be a
 
 _Where can I find the UniProt Proteome ID for my organism?_
 
-The list of all existing UniProt Identifiers can be found [here](http://www.uniprot.org/proteomes/). Before using Philosopher, you need to search the UniProt website for the correct id.
+The list of all existing UniProt Identifiers can be found [here](https://www.uniprot.org/proteomes/). Before using Philosopher, you need to search the UniProt website for the correct id.

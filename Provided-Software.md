@@ -4,14 +4,14 @@ Philosopher provides easy access to the following third-party software:
 
 * [ProteinProphet](http://proteinprophet.sourceforge.net/prot-proph.pdf)
 
-* [iProphet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3237071/)
+* [iProphet](https://pmc.ncbi.nlm.nih.gov/articles/PMC3237071/)
 
-* [PTMProphet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4506239/)
+* [PTMProphet](https://pmc.ncbi.nlm.nih.gov/articles/PMC4506239/)
 
 
 
 The following algorithms are available as complete or partial *native* implementations:
 
-* [moFF](http://www.nature.com/nmeth/journal/v13/n12/full/nmeth.4075.html)
+* [moFF](https://www.nature.com/articles/nmeth.4075)
 
-* [Abacus](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3113614/)
+* [Abacus](https://pmc.ncbi.nlm.nih.gov/articles/PMC3113614/)
